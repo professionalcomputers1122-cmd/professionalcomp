@@ -198,11 +198,21 @@ export default function HomeBanners() {
 
       {/* 3. Unified 01–08 Corporate Service Cards (4 columns x 2 rows, identical sizing) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
-        <div className="text-center mb-6">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a] uppercase tracking-wide">
-            EXPLORE SERVICE
-          </h2>
-          <div className="w-14 h-0.5 bg-[#0b63e5] mx-auto mt-2" />
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a] uppercase tracking-tight">
+              EXPLORE SERVICE
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium">
+              Doorstep repair, AMC, genuine spares, rentals &amp; managed IT
+            </p>
+          </div>
+          <Link
+            href="/services"
+            className="text-xs sm:text-sm font-bold text-[#0b63e5] hover:underline uppercase tracking-wide whitespace-nowrap"
+          >
+            View All &rsaquo;
+          </Link>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[...DUAL_SERVICE_BANNERS, ...SQUARE_SERVICE_BANNERS].map((card) => (
