@@ -5,129 +5,61 @@ import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
-  Laptop,
-  Monitor,
-  Cpu,
+  Truck,
   HardDrive,
-  Mouse,
-  Wifi,
-  Printer,
-  ShoppingCart,
+  Database,
+  ShieldCheck,
+  Laptop,
+  LayoutGrid,
+  Wrench,
+  MapPin,
+  ArrowRight,
+  CheckCircle2,
+  Phone,
 } from "lucide-react";
-import { TICKER_ITEMS, SHOP_CATEGORY_TILES } from "@/data/homeBannersData";
-import { PRODUCTS } from "@/data/mockData";
-import { useStore } from "@/context/StoreContext";
+import {
+  TICKER_ITEMS,
+  HERO_SLIDES,
+  DUAL_SERVICE_BANNERS,
+  SQUARE_SERVICE_BANNERS,
+  SERVICE_CATEGORY_TILES,
+  FEATURED_SERVICES,
+} from "@/data/homeBannersData";
+import { COMPANY_INFO } from "@/data/mockData";
 
-const CATEGORY_ICON_MAP = {
-  laptop: Laptop,
-  desktop: Monitor,
-  cpu: Cpu,
+const SERVICE_ICON_MAP = {
+  truck: Truck,
   storage: HardDrive,
-  monitor: Monitor,
-  mouse: Mouse,
-  wifi: Wifi,
-  printer: Printer,
+  database: Database,
+  shield: ShieldCheck,
+  laptop: Laptop,
+  grid: LayoutGrid,
+  wrench: Wrench,
+  mapPin: MapPin,
 };
 
-const HERO_POSTER_SLIDES = [
-  {
-    id: "slide-1",
-    src: "/images/banners/hero-slide-1.jpg",
-    alt: "Custom PCs, Laptops & IT Solutions — Winter Tech Dhamaka up to 33% off",
-    href: "/shop",
-  },
-  {
-    id: "slide-2",
-    src: "/images/banners/hero-slide-2.jpg",
-    alt: "HP Victus Gaming 15 RTX 3050 Flash Deal at ₹69,990",
-    href: "/shop?category=Laptops%20%26%20Notebooks",
-  },
-  {
-    id: "slide-3",
-    src: "/images/banners/hero-slide-3.jpg",
-    alt: "Same-Day Doorstep Laptop & Desktop Repair in Tiruvallur",
-    href: "/book-doorstep",
-  },
-  {
-    id: "slide-4",
-    src: "/images/banners/hero-slide-4.jpg",
-    alt: "Business Laptop Rentals from ₹799/month & Annual AMC Plans",
-    href: "/rental",
-  },
-];
-
-const DUAL_POSTERS = [
-  {
-    id: "dual-1",
-    src: "/images/banners/dual-desktop-bundle.jpg",
-    alt: "Dell Business Desktop Complete Setup ₹38,990",
-    href: "/shop?category=Desktops%20%26%20All-in-Ones",
-  },
-  {
-    id: "dual-2",
-    src: "/images/banners/dual-doorstep-repair.jpg",
-    alt: "Same-Day Doorstep Laptop & PC Repair",
-    href: "/book-doorstep",
-  },
-  {
-    id: "dual-3",
-    src: "/images/banners/dual-amc-plans.jpg",
-    alt: "Annual Maintenance (AMC) Plans from ₹2,999/Yr",
-    href: "/amc",
-  },
-  {
-    id: "dual-4",
-    src: "/images/banners/dual-monitors-sale.jpg",
-    alt: "LG 24 inch 100Hz IPS Monitors 25% Off at ₹8,999",
-    href: "/shop?category=Monitors%20%26%20Displays",
-  },
-];
-
-const SQUARE_OFFERS = [
-  {
-    id: "sq-1",
-    src: "/images/banners/sq-offer-1.jpg",
-    alt: "HP Victus Gaming 15 Winter Sale 13% Off",
-    href: "/shop?category=Laptops%20%26%20Notebooks",
-  },
-  {
-    id: "sq-2",
-    src: "/images/banners/sq-offer-2.jpg",
-    alt: "LG 24 inch 100Hz IPS Monitor 25% Off",
-    href: "/shop?category=Monitors%20%26%20Displays",
-  },
-  {
-    id: "sq-3",
-    src: "/images/banners/sq-offer-3.jpg",
-    alt: "Dell Business Desktop Complete Setup 17% Off",
-    href: "/shop?category=Desktops%20%26%20All-in-Ones",
-  },
-  {
-    id: "sq-4",
-    src: "/images/banners/sq-offer-4.jpg",
-    alt: "ASUS Vivobook 15 Thin & Light Laptop Offer",
-    href: "/shop?category=Laptops%20%26%20Notebooks",
-  },
-];
+const TAG_COLORS = {
+  red: "bg-red-600 text-white",
+  amber: "bg-amber-400 text-[#0f172a]",
+  emerald: "bg-emerald-400 text-[#052e16]",
+  blue: "bg-sky-400 text-[#082f49]",
+};
 
 export default function HomeBanners() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const { addToCart } = useStore();
 
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_POSTER_SLIDES.length);
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  const featuredHighlights = [PRODUCTS[1], PRODUCTS[3], PRODUCTS[4], PRODUCTS[7]];
-
   return (
     <div className="bg-[#f5f7fa]">
-      {/* 1. Top Announcement Ticker (Computech style) */}
+      {/* 1. Top Announcement Ticker */}
       <div className="bg-[#0f172a] text-white border-t-2 border-red-600 overflow-hidden">
         <div className="py-1.5 flex items-center">
           <div className="animate-marquee text-[11px] font-bold tracking-wider uppercase text-slate-200">
@@ -144,53 +76,122 @@ export default function HomeBanners() {
         </div>
       </div>
 
-      {/* 2. Large Side Banners + Wide Center Hero Carousel (exact proportional tracks: 620x1000 & 1400x875 -> equal height with zero cropping at any width) */}
+      {/* 2. Large Side Banners + Wide Center Hero Carousel (exact proportional tracks) */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-4 pb-5">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.58fr_1fr] gap-3 xl:gap-4 items-stretch">
-          {/* Left Large Side Banner (Desktop) */}
+          {/* Left Large Side Service Banner (Desktop) */}
           <Link
-            href="/shop?category=Laptops%20%26%20Notebooks"
-            className="hidden lg:block group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition aspect-[620/1000]"
+            href="/book-doorstep"
+            className="hidden lg:flex flex-col justify-between group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-b from-[#eef4ff] via-white to-[#e6f0ff] shadow-xs hover:shadow-md transition aspect-[620/1000] p-4"
           >
-            <img
-              src="/images/banners/side-left-laptop.jpg"
-              alt="Winter Tech Sale — Lenovo IdeaPad Slim 3 at ₹42,990"
-              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+            <div className="space-y-1.5">
+              <span className="inline-block px-2.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                30–40 Mins ETA
+              </span>
+              <div className="text-[11px] font-bold text-[#0b63e5] uppercase tracking-wide">
+                Doorstep IT Support
+              </div>
+              <h3 className="text-lg xl:text-xl font-extrabold text-[#0f1e3a] leading-tight">
+                Laptop &amp; PC Service at Home
+              </h3>
+              <p className="text-[11px] text-[#4b5e7c] leading-snug">
+                Screen, Battery, SSD &amp; OS Optimization
+              </p>
+            </div>
+
+            <div className="my-2 rounded-xl overflow-hidden border border-[#dce6f7] bg-white">
+              <img
+                src="/images/doorstep-illustration.jpg"
+                alt="Doorstep technician IT support"
+                className="w-full h-36 xl:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            <div className="rounded-xl bg-[#072452] text-white p-3 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[10px] text-blue-200 font-semibold">
+                  Live Tracking
+                </div>
+                <div className="text-sm font-extrabold">Fast Visit</div>
+              </div>
+              <span className="px-2.5 py-1.5 rounded-lg bg-[#0b63e5] group-hover:bg-blue-500 text-white text-[11px] font-extrabold whitespace-nowrap">
+                Book Now &rsaquo;
+              </span>
+            </div>
           </Link>
 
-          {/* Center Wide Interactive Hero Carousel */}
+          {/* Center Wide Interactive Service Carousel */}
           <div
             className="relative rounded-xl overflow-hidden border border-slate-200 bg-[#06152e] shadow-sm flex flex-col lg:block"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            <div className="relative w-full aspect-[1400/875]">
-              {HERO_POSTER_SLIDES.map((slide, idx) => (
-                <Link
+            <div className="relative w-full min-h-[300px] sm:min-h-[340px] lg:aspect-[1400/875]">
+              {HERO_SLIDES.map((slide, idx) => (
+                <div
                   key={slide.id}
-                  href={slide.href}
                   aria-hidden={idx !== activeSlide}
-                  tabIndex={idx === activeSlide ? 0 : -1}
-                  className={`absolute inset-0 transition-opacity duration-200 ${
+                  className={`absolute inset-0 bg-gradient-to-br ${slide.bgGradient} transition-opacity duration-300 flex items-center ${
                     idx === activeSlide
                       ? "opacity-100 z-10"
                       : "opacity-0 z-0 pointer-events-none"
                   }`}
                 >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    className="w-full h-full object-contain object-center"
-                  />
-                </Link>
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center w-full h-full px-5 sm:px-7 py-4 pb-12">
+                    <div className="sm:col-span-7 space-y-1.5 sm:space-y-2 text-white z-10">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${TAG_COLORS[slide.tagAccent]}`}
+                      >
+                        {slide.tag}
+                      </span>
+                      <div className="text-[11px] font-semibold text-blue-200 uppercase tracking-wider">
+                        {slide.eyebrow}
+                      </div>
+                      <h2 className="text-xl sm:text-2xl xl:text-[32px] font-extrabold leading-[1.12]">
+                        {slide.title}{" "}
+                        <span className="block text-sky-300">{slide.highlight}</span>
+                      </h2>
+                      <p className="text-xs sm:text-[13px] text-blue-100 max-w-md leading-snug line-clamp-2">
+                        {slide.subtitle}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <Link
+                          href={slide.ctaHref}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-extrabold uppercase tracking-wide shadow transition whitespace-nowrap"
+                        >
+                          <span>{slide.ctaLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          href={slide.secondaryHref}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide transition whitespace-nowrap"
+                        >
+                          <span>{slide.secondaryLabel}</span>
+                        </Link>
+                      </div>
+                      <div className="text-[10px] sm:text-[11px] text-blue-200/90 font-medium">
+                        {slide.offerNote}
+                      </div>
+                    </div>
+
+                    <div className="hidden sm:block sm:col-span-5 h-full max-h-[270px]">
+                      <div className="w-full h-full rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-white/5">
+                        <img
+                          src={slide.image}
+                          alt={slide.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
 
-            {/* Controls: Static bar below image on mobile (<lg), floating bottom corner bar on desktop (>=lg) */}
+            {/* Controls: Static bar below on mobile (<lg), floating bottom corner bar on desktop (>=lg) */}
             <div className="bg-[#06152e] lg:bg-transparent px-3 py-2 lg:p-0 lg:absolute lg:bottom-2.5 lg:inset-x-3 z-20 flex items-center justify-between lg:pointer-events-none">
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-xs pointer-events-auto">
-                {HERO_POSTER_SLIDES.map((s, idx) => (
+                {HERO_SLIDES.map((s, idx) => (
                   <button
                     key={s.id}
                     type="button"
@@ -211,8 +212,7 @@ export default function HomeBanners() {
                   onClick={() =>
                     setActiveSlide(
                       (prev) =>
-                        (prev - 1 + HERO_POSTER_SLIDES.length) %
-                        HERO_POSTER_SLIDES.length
+                        (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
                     )
                   }
                   aria-label="Previous slide"
@@ -223,7 +223,7 @@ export default function HomeBanners() {
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveSlide((prev) => (prev + 1) % HERO_POSTER_SLIDES.length)
+                    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
                   }
                   aria-label="Next slide"
                   className="w-8 h-8 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-md transition cursor-pointer"
@@ -234,117 +234,212 @@ export default function HomeBanners() {
             </div>
           </div>
 
-          {/* Right Large Side Banner (Desktop) */}
+          {/* Right Large Side Service Banner (Desktop) */}
           <Link
-            href="/shop?category=Monitors%20%26%20Displays"
-            className="hidden lg:block group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition aspect-[620/1000]"
+            href="/amc"
+            className="hidden lg:flex flex-col justify-between group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-b from-[#072452] via-[#0a3575] to-[#0b4fb5] text-white shadow-xs hover:shadow-md transition aspect-[620/1000] p-4"
           >
-            <img
-              src="/images/banners/side-right-monitor.jpg"
-              alt="Limited Time Offer — LG 24 inch FHD IPS Monitor at ₹8,999"
-              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-            />
+            <div className="space-y-1.5">
+              <span className="inline-block px-2.5 py-0.5 rounded bg-amber-400 text-[#0f172a] text-[10px] font-extrabold uppercase tracking-wider">
+                Most Popular
+              </span>
+              <div className="text-[11px] font-bold text-blue-200 uppercase tracking-wide">
+                Annual Maintenance
+              </div>
+              <h3 className="text-lg xl:text-xl font-extrabold leading-tight">
+                AMC &amp; Office Care Plans
+              </h3>
+              <p className="text-[11px] text-blue-100 leading-snug">
+                Preventive Checkups • 4-Hr Priority SLA
+              </p>
+            </div>
+
+            <div className="my-2 rounded-xl overflow-hidden border border-white/20 bg-white">
+              <img
+                src="/images/tech-desktop-repair.jpg"
+                alt="Annual maintenance contract desktop care"
+                className="w-full h-36 xl:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+
+            <div className="rounded-xl bg-white/10 border border-white/20 p-3 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[10px] text-blue-200 font-semibold">
+                  Starts At
+                </div>
+                <div className="text-sm font-extrabold">₹2,999 / Yr</div>
+              </div>
+              <span className="px-2.5 py-1.5 rounded-lg bg-amber-400 group-hover:bg-amber-300 text-[#0f172a] text-[11px] font-extrabold whitespace-nowrap">
+                View Plans &rsaquo;
+              </span>
+            </div>
           </Link>
 
-          {/* Mobile/Tablet Side Banners Row */}
+          {/* Mobile/Tablet Side Service Cards */}
           <div className="grid grid-cols-2 gap-3 lg:hidden">
             <Link
-              href="/shop?category=Laptops%20%26%20Notebooks"
-              className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs"
+              href="/book-doorstep"
+              className="rounded-xl overflow-hidden border border-slate-200 bg-white p-3.5 shadow-xs flex flex-col justify-between gap-2"
             >
-              <img
-                src="/images/banners/side-left-laptop.jpg"
-                alt="Winter Tech Sale — Lenovo IdeaPad Slim 3 at ₹42,990"
-                className="w-full h-auto object-cover"
-              />
+              <div>
+                <span className="inline-block px-2 py-0.5 rounded bg-emerald-500 text-white text-[9px] font-extrabold uppercase">
+                  30–40 Mins ETA
+                </span>
+                <h3 className="text-sm font-extrabold text-[#0f1e3a] mt-1">
+                  Doorstep Service
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-[#0b63e5]">
+                Book Now &rarr;
+              </span>
             </Link>
             <Link
-              href="/shop?category=Monitors%20%26%20Displays"
-              className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs"
+              href="/amc"
+              className="rounded-xl overflow-hidden border border-slate-200 bg-[#072452] text-white p-3.5 shadow-xs flex flex-col justify-between gap-2"
             >
-              <img
-                src="/images/banners/side-right-monitor.jpg"
-                alt="Limited Time Offer — LG 24 inch FHD IPS Monitor at ₹8,999"
-                className="w-full h-auto object-cover"
-              />
+              <div>
+                <span className="inline-block px-2 py-0.5 rounded bg-amber-400 text-[#0f172a] text-[9px] font-extrabold uppercase">
+                  From ₹2,999/Yr
+                </span>
+                <h3 className="text-sm font-extrabold mt-1">
+                  AMC Care Plans
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-blue-200">
+                View Plans &rarr;
+              </span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 3. 2-Column Horizontal Offer Banners (2 rows x 2 posters) */}
+      {/* 3. 2-Column Horizontal Service Banners (2 rows x 2 posters) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {DUAL_POSTERS.map((banner) => (
+          {DUAL_SERVICE_BANNERS.map((banner) => (
             <Link
               key={banner.id}
               href={banner.href}
-              className="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition"
+              className={`group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-r ${banner.gradient} text-white shadow-xs hover:shadow-md transition p-5 sm:p-6 flex items-center justify-between gap-4`}
             >
-              <img
-                src={banner.src}
-                alt={banner.alt}
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-              />
+              <div className="space-y-2 flex-1">
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${banner.badgeBg}`}
+                >
+                  {banner.badge}
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold leading-snug">
+                  {banner.title}
+                </h3>
+                <p className="text-xs text-blue-100 leading-relaxed">
+                  {banner.subtitle}
+                </p>
+                <div className="text-xs font-extrabold text-amber-300">
+                  {banner.highlightText}
+                </div>
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-[#072452] group-hover:bg-blue-50 text-xs font-extrabold transition">
+                    <span>{banner.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+              <div className="w-28 sm:w-36 h-28 sm:h-32 rounded-xl overflow-hidden border border-white/20 bg-white shrink-0">
+                <img
+                  src={banner.image}
+                  alt={banner.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 4. Full-Width Spotlight Banner */}
+      {/* 4. Full-Width Spotlight Service Banner */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-5">
-        <Link
-          href="/shop"
-          className="block group rounded-xl overflow-hidden border border-slate-200 bg-[#071b3d] shadow-sm hover:shadow-md transition"
-        >
-          <img
-            src="/images/banners/full-width-spotlight.jpg"
-            alt="Ready to Upgrade Your Workspace — Custom PCs, Laptops, Data Recovery & Office Rentals"
-            className="hidden sm:block w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.01]"
-          />
-          <img
-            src="/images/banners/full-width-spotlight-mobile.jpg"
-            alt="Ready to Upgrade Your Workspace — Custom PCs, Laptops, Data Recovery & Office Rentals"
-            className="block sm:hidden w-full h-auto object-cover"
-          />
-        </Link>
+        <div className="rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-r from-[#061838] via-[#0b3578] to-[#0b63e5] text-white shadow-sm p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <span className="inline-block px-3 py-0.5 rounded bg-amber-400 text-[#0f172a] text-[10px] font-extrabold uppercase tracking-wider">
+              DOORSTEP REPAIR &bull; DATA RECOVERY &bull; AMC &bull; RENTALS
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Complete IT Support Under One Roof
+            </h2>
+            <p className="text-xs sm:text-sm text-blue-100 max-w-2xl">
+              Need urgent laptop repair, data recovery, business AMC, or team rentals? Connect with our certified specialists today.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/book-doorstep"
+              className="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow transition"
+            >
+              Book Doorstep Service &rsaquo;
+            </Link>
+            <a
+              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-white text-[#072452] hover:bg-blue-50 text-xs sm:text-sm font-extrabold transition"
+            >
+              <Phone className="w-4 h-4 text-[#0b63e5]" />
+              <span>Call {COMPANY_INFO.phone}</span>
+            </a>
+          </div>
+        </div>
       </section>
 
-      {/* 5. 4-Column Square Offer Banners */}
+      {/* 5. 4-Column Square Service Banners */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {SQUARE_OFFERS.map((offer) => (
+          {SQUARE_SERVICE_BANNERS.map((card) => (
             <Link
-              key={offer.id}
-              href={offer.href}
-              className="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md transition"
+              key={card.id}
+              href={card.href}
+              className={`group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-b ${card.gradient} text-white shadow-xs hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-3`}
             >
-              <img
-                src={offer.src}
-                alt={offer.alt}
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
+              <div className="space-y-1.5">
+                <span className="inline-block px-2 py-0.5 rounded bg-white/15 text-blue-100 text-[10px] font-extrabold uppercase tracking-wider">
+                  {card.badge}
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold leading-tight">
+                  {card.title}
+                </h3>
+                <p className="text-[11px] sm:text-xs text-blue-100">
+                  {card.subtitle}
+                </p>
+              </div>
+              <div className="h-24 sm:h-28 rounded-lg overflow-hidden border border-white/20 bg-white">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 group-hover:gap-2 transition-all">
+                <span>{card.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 6. Shop By Category Clean Icon Grid */}
+      {/* 6. Our Services Clean Icon Grid */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
         <div className="text-center mb-6">
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] uppercase tracking-wide">
-            Shop By Category
+            Explore Services By Category
           </h2>
           <div className="w-14 h-0.5 bg-red-600 mx-auto mt-2" />
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          {SHOP_CATEGORY_TILES.map((tile) => {
-            const Icon = CATEGORY_ICON_MAP[tile.iconKey];
+          {SERVICE_CATEGORY_TILES.map((tile) => {
+            const Icon = SERVICE_ICON_MAP[tile.iconKey];
             return (
               <Link
                 key={tile.label}
-                href={`/shop?category=${encodeURIComponent(tile.category)}`}
+                href={tile.href}
                 className="group bg-white rounded-xl border border-slate-200 p-4 hover:border-[#0b63e5] hover:shadow-sm transition flex flex-col items-center text-center"
               >
                 <div className="w-12 h-12 rounded-xl bg-slate-50 group-hover:bg-[#eef4ff] text-[#1e293b] group-hover:text-[#0b63e5] flex items-center justify-center mb-2.5 transition">
@@ -359,19 +454,19 @@ export default function HomeBanners() {
         </div>
       </section>
 
-      {/* 7. Featured Highlights Product Cards (Clean Retail Style) */}
+      {/* 7. Featured Services Cards (exact 4-card clean layout, services instead of laptop sales) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] uppercase tracking-tight">
-              Featured Highlights
+              Featured IT Services
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
-              Top handpicked products &amp; seasonal price drops
+              Dedicated doorstep, AMC, rental &amp; recovery solutions
             </p>
           </div>
           <Link
-            href="/shop"
+            href="/services"
             className="text-xs sm:text-sm font-extrabold text-red-600 hover:text-red-700 uppercase tracking-wide whitespace-nowrap"
           >
             View All &rsaquo;
@@ -379,54 +474,52 @@ export default function HomeBanners() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {featuredHighlights.map((product) => (
+          {FEATURED_SERVICES.map((svc) => (
             <div
-              key={product.id}
+              key={svc.id}
               className="group bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col relative"
             >
-              {/* Top-left SALE tag */}
-              <span className="absolute top-3 left-3 z-10 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
-                SALE
+              <span className="absolute top-3 left-3 z-10 px-2 py-0.5 rounded bg-[#0b63e5] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                {svc.tag}
               </span>
 
-              <div className="h-44 rounded-lg bg-[#f8fafc] flex items-center justify-center p-3 mb-3 overflow-hidden">
+              <div className="h-44 rounded-lg bg-[#f8fafc] overflow-hidden mb-3">
                 <img
-                  src={product.image}
-                  alt={product.name}
-                  className="max-h-36 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  src={svc.image}
+                  alt={svc.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
-              <h3 className="font-semibold text-sm text-[#111827] line-clamp-2 min-h-[40px] mb-2">
-                {product.name}
+              <h3 className="font-bold text-sm text-[#111827] line-clamp-2 mb-1">
+                {svc.title}
               </h3>
+              <p className="text-xs text-slate-500 mb-3 flex-1">
+                {svc.subtitle}
+              </p>
 
               <div className="mt-auto flex items-end justify-between gap-2 pt-2 border-t border-slate-100 mb-3">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Price
+                    {svc.priceLabel}
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-base font-extrabold text-[#111827]">
-                      ₹{product.price.toLocaleString("en-IN")}
-                    </span>
-                    <span className="text-xs text-slate-400 line-through">
-                      ₹{product.originalPrice.toLocaleString("en-IN")}
-                    </span>
+                  <div className="text-sm font-extrabold text-[#111827]">
+                    {svc.priceValue}
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">
-                  &#10003; IN STOCK
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                  <CheckCircle2 className="w-3 h-3" />
+                  {svc.statusBadge}
                 </span>
               </div>
 
-              <button
-                onClick={() => addToCart(product)}
-                className="w-full py-2 rounded-lg bg-[#072452] hover:bg-[#0b63e5] text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+              <Link
+                href={svc.href}
+                className="w-full py-2 rounded-lg bg-[#072452] hover:bg-[#0b63e5] text-white text-xs font-bold flex items-center justify-center gap-2 transition"
               >
-                <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Add to Cart</span>
-              </button>
+                <span>{svc.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           ))}
         </div>

@@ -15,28 +15,12 @@ export interface HeroSlide {
   offerNote: string;
 }
 
-export interface SidePromo {
-  id: string;
-  badge: string;
-  badgeTone: "red" | "blue" | "amber";
-  eyebrow: string;
-  title: string;
-  specs: string;
-  price: string;
-  mrp: string;
-  discount: string;
-  image: string;
-  href: string;
-  ctaLabel: string;
-  theme: "navy" | "indigo";
-}
-
 export interface DualOfferBanner {
   id: string;
   badge: string;
   title: string;
   subtitle: string;
-  priceHighlight: string;
+  highlightText: string;
   ctaLabel: string;
   href: string;
   image: string;
@@ -44,137 +28,116 @@ export interface DualOfferBanner {
   badgeBg: string;
 }
 
+export interface SquareServiceBanner {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  href: string;
+  image: string;
+  gradient: string;
+}
+
+export interface FeaturedServiceCard {
+  id: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  priceLabel: string;
+  priceValue: string;
+  statusBadge: string;
+  image: string;
+  href: string;
+  ctaLabel: string;
+}
+
 export const TICKER_ITEMS = [
-  "WINTER TECH FEST LIVE — UP TO 33% OFF LAPTOPS & GEAR",
-  "SAME-DAY DOORSTEP REPAIR IN TIRUVALLUR & NEARBY",
-  "FLEXIBLE BUSINESS RENTALS STARTING ₹799/MONTH",
-  "100% GENUINE PARTS & OFFICIAL BRAND WARRANTY",
-  "B2B GST BILLING & ANNUAL AMC PLANS AVAILABLE",
+  "DOORSTEP LAPTOP & DESKTOP SERVICE — 30 TO 40 MINS ETA",
+  "DATA RECOVERY & BACKUP PROTECTION FOR HDD, SSD, RAID & NAS",
+  "ANNUAL MAINTENANCE CONTRACTS (AMC) STARTING ₹2,999 / YEAR",
+  "FLEXIBLE BUSINESS RENTALS STARTING ₹799 / MONTH",
+  "MANAGED IT, MICROSOFT 365 & REAL-TIME TICKET TRACKING",
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "tech-fest-flagship",
-    tag: "SEASONAL TECH FEST",
-    tagAccent: "red",
-    eyebrow: "Professional Computers • Flagship Offers",
-    title: "Built to Perform.",
-    highlight: "Up to 33% Off.",
-    subtitle:
-      "Shop genuine laptops, custom workstations, 100Hz IPS monitors, and NVMe upgrades — backed by local Tiruvallur warranty & setup.",
-    ctaLabel: "Shop Tech Deals",
-    ctaHref: "/shop",
-    secondaryLabel: "Book Doorstep",
-    secondaryHref: "/book-doorstep",
-    image: "/images/banner-custom-pc.jpg",
-    bgGradient: "from-[#061838] via-[#092d69] to-[#0b63e5]",
-    offerNote: "GST Billing & Easy Upgrades Included",
-  },
-  {
-    id: "rtx-gaming-laptops",
-    tag: "LIMITED DEAL • ₹10,000 OFF",
-    tagAccent: "amber",
-    eyebrow: "HP Victus & Creator Series",
-    title: "RTX Gaming &",
-    highlight: "Creator Power.",
-    subtitle:
-      "Intel Core i5 + RTX 3050 • 16GB RAM • 512GB NVMe SSD. Ready for gaming, CAD, editing, and high-speed workflows.",
-    ctaLabel: "Grab ₹69,990 Deal",
-    ctaHref: "/shop?category=Laptops%20%26%20Notebooks",
-    secondaryLabel: "View All Laptops",
-    secondaryHref: "/shop",
-    image: "/images/product-laptop-gaming.jpg",
-    bgGradient: "from-[#091326] via-[#0f2957] to-[#1a4bb8]",
-    offerNote: "Includes Free Setup & Optimization",
-  },
-  {
     id: "doorstep-express",
-    tag: "SAME-DAY SERVICE",
+    tag: "30–40 MINS ETA • DOORSTEP",
     tagAccent: "emerald",
-    eyebrow: "Doorstep IT Support • Live Tracking",
+    eyebrow: "Professional Computers • Doorstep IT Support",
     title: "Tech Trouble?",
-    highlight: "Fixed at Home.",
+    highlight: "Fixed at Your Place.",
     subtitle:
-      "Screen replacements, SSD speed boosts, thermal servicing & data recovery at your doorstep — track your technician live.",
-    ctaLabel: "Book Doorstep Visit",
+      "Certified technicians for laptop & desktop repair, SSD/RAM upgrades, OS tune-ups, and thermal servicing — with live ticket tracking.",
+    ctaLabel: "Book Doorstep Service",
     ctaHref: "/book-doorstep",
     secondaryLabel: "Track Ticket",
     secondaryHref: "/track-service",
     image: "/images/tech-laptop-repair.jpg",
-    bgGradient: "from-[#072452] via-[#0a3c8f] to-[#0284c7]",
-    offerNote: "Free Diagnosis with Any Repair",
+    bgGradient: "from-[#061838] via-[#092d69] to-[#0b63e5]",
+    offerNote: "Transparent Pricing • Service Warranty Included",
   },
   {
-    id: "rentals-and-amc",
-    tag: "OFFICE & STARTUP SPECIAL",
-    tagAccent: "blue",
-    eyebrow: "Rentals & Annual Maintenance",
-    title: "Scale Teams",
-    highlight: "From ₹799/mo.",
+    id: "amc-maintenance",
+    tag: "ZERO-DOWNTIME IT CARE",
+    tagAccent: "amber",
+    eyebrow: "Annual Maintenance Contracts (AMC)",
+    title: "Keep Your Business",
+    highlight: "Always Online.",
     subtitle:
-      "Deploy Core i5 & i7 business laptops on flexible monthly rent or lock in 4-hour priority AMC care starting ₹2,999/year.",
+      "Preventive health checks, remote & onsite support, and 2-hr to 4-hr priority response for offices and home workstations.",
+    ctaLabel: "View AMC Plans",
+    ctaHref: "/amc",
+    secondaryLabel: "All IT Services",
+    secondaryHref: "/services",
+    image: "/images/tech-desktop-repair.jpg",
+    bgGradient: "from-[#091326] via-[#0f2957] to-[#1a4bb8]",
+    offerNote: "Plans Starting ₹2,999 / Year",
+  },
+  {
+    id: "business-rentals",
+    tag: "FLEXIBLE MONTHLY TENURE",
+    tagAccent: "blue",
+    eyebrow: "Laptop & Desktop Rental Solutions",
+    title: "Scale Your Team",
+    highlight: "From ₹799 / Month.",
+    subtitle:
+      "Deploy business-ready Core i5 & Core i7 laptops and complete desktop setups for projects, events, and offices with full maintenance.",
     ctaLabel: "Explore Rentals",
     ctaHref: "/rental",
-    secondaryLabel: "AMC Plans",
-    secondaryHref: "/amc",
+    secondaryLabel: "Book Rental",
+    secondaryHref: "/rental#rental-plans",
     image: "/images/hero-devices.jpg",
     bgGradient: "from-[#081b3b] via-[#0b3578] to-[#1e40af]",
-    offerNote: "Zero Capital Lock-In • Onsite Swap",
+    offerNote: "Zero Capital Lock-In • Upgrade Anytime",
+  },
+  {
+    id: "data-recovery-managed",
+    tag: "DATA & CLOUD SOLUTIONS",
+    tagAccent: "red",
+    eyebrow: "Data Recovery • Backup • Microsoft 365",
+    title: "Protect & Recover",
+    highlight: "Critical Data.",
+    subtitle:
+      "Clean sector-level recovery from HDD, SSD, RAID & NAS drives, automated backups, and Microsoft 365 email & Teams deployment.",
+    ctaLabel: "Request Recovery",
+    ctaHref: "/book-doorstep?service=Data%20Recovery",
+    secondaryLabel: "Explore IT Services",
+    secondaryHref: "/services",
+    image: "/images/product-desktop-bundle.jpg",
+    bgGradient: "from-[#072452] via-[#0a3c8f] to-[#0284c7]",
+    offerNote: "100% Confidential • Enterprise Standards",
   },
 ];
 
-export const SIDE_PROMOS: { left: SidePromo; right: SidePromo } = {
-  left: {
-    id: "lenovo-slim-deal",
-    badge: "WINTER OFFER • 25% OFF",
-    badgeTone: "red",
-    eyebrow: "Best-Selling Laptop",
-    title: "Lenovo IdeaPad Slim 3",
-    specs: "13th Gen i5 • 16GB • 512GB SSD",
-    price: "₹42,990",
-    mrp: "₹56,990",
-    discount: "Save ₹14,000",
-    image: "/images/product-laptop-silver.jpg",
-    href: "/shop?category=Laptops%20%26%20Notebooks",
-    ctaLabel: "Shop Now",
-    theme: "navy",
-  },
-  right: {
-    id: "lg-monitor-deal",
-    badge: "DISPLAY SALE • 25% OFF",
-    badgeTone: "amber",
-    eyebrow: "Work & Gaming Display",
-    title: "LG 24\" 100Hz IPS Monitor",
-    specs: "Full HD IPS • Reader Mode • Dual HDMI",
-    price: "₹8,999",
-    mrp: "₹11,999",
-    discount: "Save ₹3,000",
-    image: "/images/product-monitor.jpg",
-    href: "/shop?category=Monitors%20%26%20Displays",
-    ctaLabel: "Grab Deal",
-    theme: "indigo",
-  },
-};
-
-export const DUAL_OFFER_BANNERS: DualOfferBanner[] = [
+export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
   {
-    id: "desktop-bundle-offer",
-    badge: "OFFICE BUNDLE • 17% OFF",
-    title: "Dell Business Desktop Complete Setup",
-    subtitle: "Core i5 • 16GB RAM • 512GB SSD • 22\" Monitor + Keyboard & Mouse",
-    priceHighlight: "₹38,990 (MRP ₹46,990)",
-    ctaLabel: "Shop Desktops",
-    href: "/shop?category=Desktops%20%26%20All-in-Ones",
-    image: "/images/product-desktop-bundle.jpg",
-    gradient: "from-[#071f46] via-[#0b3578] to-[#1252b5]",
-    badgeBg: "bg-red-500 text-white",
-  },
-  {
-    id: "doorstep-diagnostic-offer",
-    badge: "SAME-DAY DOORSTEP",
+    id: "doorstep-repair-banner",
+    badge: "01 • DOORSTEP SERVICE",
     title: "Laptop & PC Repair at Your Place",
-    subtitle: "Thermal tune-up, OS optimization, screen & battery replacement",
-    priceHighlight: "Live Ticket Tracking • Tiruvallur",
+    subtitle: "Thermal tune-up, OS optimization, screen, battery & SSD upgrades",
+    highlightText: "30–40 Mins ETA • Live Tracking",
     ctaLabel: "Book Visit",
     href: "/book-doorstep",
     image: "/images/doorstep-illustration.jpg",
@@ -182,11 +145,11 @@ export const DUAL_OFFER_BANNERS: DualOfferBanner[] = [
     badgeBg: "bg-emerald-400 text-[#052e16]",
   },
   {
-    id: "amc-care-offer",
-    badge: "ZERO-DOWNTIME IT",
+    id: "amc-care-banner",
+    badge: "02 • ZERO-DOWNTIME IT",
     title: "Annual Maintenance (AMC) Plans",
     subtitle: "Preventive checkups, remote + onsite support & 4-hr priority SLA",
-    priceHighlight: "Plans from ₹2,999 / Year",
+    highlightText: "Plans from ₹2,999 / Year",
     ctaLabel: "View AMC Plans",
     href: "/amc",
     image: "/images/tech-desktop-repair.jpg",
@@ -194,26 +157,132 @@ export const DUAL_OFFER_BANNERS: DualOfferBanner[] = [
     badgeBg: "bg-amber-400 text-[#0f172a]",
   },
   {
-    id: "monitor-wifi-offer",
-    badge: "DISPLAY & NETWORKING",
-    title: "100Hz IPS Monitors & Wi-Fi 6 Routers",
-    subtitle: "LG 24\" Full HD IPS & TP-Link Archer AX55 Gigabit Dual-Band",
-    priceHighlight: "Up to 29% Off Today",
-    ctaLabel: "Browse Gear",
-    href: "/shop?category=Monitors%20%26%20Displays",
-    image: "/images/product-monitor.jpg",
-    gradient: "from-[#062447] via-[#0a4a8f] to-[#0891b2]",
+    id: "data-recovery-banner",
+    badge: "03 • DATA PROTECTION",
+    title: "Data Recovery & Backup Solutions",
+    subtitle: "Recover deleted or formatted files from HDD, SSD, RAID & NAS",
+    highlightText: "Safe & Confidential Lab Care",
+    ctaLabel: "Book Recovery",
+    href: "/book-doorstep?service=Data%20Recovery",
+    image: "/images/tech-laptop-repair.jpg",
+    gradient: "from-[#071f46] via-[#0b3578] to-[#1252b5]",
     badgeBg: "bg-cyan-300 text-[#082f49]",
+  },
+  {
+    id: "rental-solutions-banner",
+    badge: "04 • FLEXIBLE RENTALS",
+    title: "Laptop & Desktop Rental Plans",
+    subtitle: "Short & long-term systems for offices, startups & training events",
+    highlightText: "Starting ₹799 / Month",
+    ctaLabel: "Explore Rentals",
+    href: "/rental",
+    image: "/images/hero-devices.jpg",
+    gradient: "from-[#062447] via-[#0a4a8f] to-[#0891b2]",
+    badgeBg: "bg-white text-[#072452]",
   },
 ];
 
-export const SHOP_CATEGORY_TILES = [
-  { label: "Laptops", category: "Laptops & Notebooks", iconKey: "laptop" as const, tag: "Hot Deals" },
-  { label: "Desktops", category: "Desktops & All-in-Ones", iconKey: "desktop" as const, tag: "Bundles" },
-  { label: "Components", category: "Components", iconKey: "cpu" as const, tag: "Genuine" },
-  { label: "SSD & Storage", category: "Storage Devices", iconKey: "storage" as const, tag: "27% Off" },
-  { label: "Monitors", category: "Monitors & Displays", iconKey: "monitor" as const, tag: "100Hz" },
-  { label: "Accessories", category: "Accessories", iconKey: "mouse" as const, tag: "From ₹999" },
-  { label: "Networking", category: "Networking", iconKey: "wifi" as const, tag: "Wi-Fi 6" },
-  { label: "Printers", category: "Printers & Scanners", iconKey: "printer" as const, tag: "Office" },
+export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
+  {
+    id: "sq-svc-1",
+    badge: "05 • RECOVERY",
+    title: "Data Recovery",
+    subtitle: "HDD, SSD, RAID & NAS recovery",
+    ctaLabel: "Learn More",
+    href: "/book-doorstep?service=Data%20Recovery",
+    image: "/images/tech-laptop-repair.jpg",
+    gradient: "from-[#071f46] to-[#0b63e5]",
+  },
+  {
+    id: "sq-svc-2",
+    badge: "06 • CLOUD SUITE",
+    title: "Microsoft 365",
+    subtitle: "Business Email, Teams & Security",
+    ctaLabel: "Get Setup",
+    href: "/book-doorstep?service=Microsoft%20365%20Setup",
+    image: "/images/product-desktop-bundle.jpg",
+    gradient: "from-[#0a2c61] to-[#1d4ed8]",
+  },
+  {
+    id: "sq-svc-3",
+    badge: "07 • LIVE TRACKER",
+    title: "Track Your Service",
+    subtitle: "5-step repair status by ticket ID",
+    ctaLabel: "Track Now",
+    href: "/track-service",
+    image: "/images/product-monitor.jpg",
+    gradient: "from-[#091326] to-[#0b4fb5]",
+  },
+  {
+    id: "sq-svc-4",
+    badge: "08 • MANAGED IT",
+    title: "Managed IT Care",
+    subtitle: "Proactive support for SMBs",
+    ctaLabel: "View Services",
+    href: "/services",
+    image: "/images/tech-desktop-repair.jpg",
+    gradient: "from-[#062447] to-[#0284c7]",
+  },
+];
+
+export const SERVICE_CATEGORY_TILES = [
+  { label: "Doorstep Repair", href: "/book-doorstep", iconKey: "truck" as const },
+  { label: "Data Recovery", href: "/book-doorstep?service=Data%20Recovery", iconKey: "storage" as const },
+  { label: "Data Backup", href: "/book-doorstep?service=Data%20Backup%20%26%20Protection", iconKey: "database" as const },
+  { label: "AMC Plans", href: "/amc", iconKey: "shield" as const },
+  { label: "Device Rental", href: "/rental", iconKey: "laptop" as const },
+  { label: "Microsoft 365", href: "/book-doorstep?service=Microsoft%20365%20Setup", iconKey: "grid" as const },
+  { label: "Managed IT", href: "/services", iconKey: "wrench" as const },
+  { label: "Track Ticket", href: "/track-service", iconKey: "mapPin" as const },
+];
+
+export const FEATURED_SERVICES: FeaturedServiceCard[] = [
+  {
+    id: "feat-doorstep",
+    tag: "DOORSTEP",
+    title: "Doorstep Laptop & Desktop Service",
+    subtitle: "30–40 mins ETA • Screen, battery, SSD & OS care",
+    priceLabel: "Response",
+    priceValue: "30–40 Mins ETA",
+    statusBadge: "AVAILABLE",
+    image: "/images/tech-laptop-repair.jpg",
+    href: "/book-doorstep",
+    ctaLabel: "Book Door Step",
+  },
+  {
+    id: "feat-amc",
+    tag: "POPULAR",
+    title: "Annual Maintenance (AMC) Plans",
+    subtitle: "Preventive care, remote + onsite & 4-hr SLA",
+    priceLabel: "Starts At",
+    priceValue: "₹2,999 / Year",
+    statusBadge: "PRIORITY SLA",
+    image: "/images/tech-desktop-repair.jpg",
+    href: "/amc",
+    ctaLabel: "View AMC Plans",
+  },
+  {
+    id: "feat-rental",
+    tag: "RENTAL",
+    title: "Business Laptop & Desktop Rental",
+    subtitle: "Core i5 / i7 systems with maintenance included",
+    priceLabel: "Starts At",
+    priceValue: "₹799 / Month",
+    statusBadge: "BUSINESS READY",
+    image: "/images/hero-devices.jpg",
+    href: "/rental",
+    ctaLabel: "View Rental Plans",
+  },
+  {
+    id: "feat-recovery",
+    tag: "SECURITY",
+    title: "Data Recovery & Managed IT Care",
+    subtitle: "HDD, SSD, RAID recovery & Microsoft 365 setup",
+    priceLabel: "Support",
+    priceValue: "100% Confidential",
+    statusBadge: "EXPERT LAB",
+    image: "/images/doorstep-illustration.jpg",
+    href: "/services",
+    ctaLabel: "Explore Services",
+  },
 ];
