@@ -6,6 +6,7 @@ export interface HeroSlide {
   title: string;
   highlight: string;
   subtitle: string;
+  highlights: string[];
   ctaLabel: string;
   ctaHref: string;
   secondaryLabel: string;
@@ -67,16 +68,20 @@ export const HERO_SLIDES: HeroSlide[] = [
     tagAccent: "emerald",
     eyebrow: "Professional Computers • Doorstep IT Support",
     title: "Tech Trouble?",
-    highlight: "Fixed at Your Place.",
+    highlight: "Fixed at Your Doorstep.",
     subtitle:
-      "Certified technicians for laptop & desktop repair, SSD/RAM upgrades, OS tune-ups, and thermal servicing — with live ticket tracking.",
+      "Certified technicians for laptop & desktop repair, SSD/RAM upgrades, OS optimization, and thermal servicing — tracked live from booking to delivery.",
+    highlights: [
+      "30–40 mins estimated arrival in serviceable pincodes",
+      "Transparent upfront pricing & service warranty",
+    ],
     ctaLabel: "Book Doorstep Service",
     ctaHref: "/book-doorstep",
     secondaryLabel: "Track Ticket",
     secondaryHref: "/track-service",
     image: "/images/tech-laptop-repair.jpg",
     bgGradient: "from-[#061838] via-[#092d69] to-[#0b63e5]",
-    offerNote: "Transparent Pricing • Service Warranty Included",
+    offerNote: "Available Mon – Sat, 9:00 AM – 8:00 PM",
   },
   {
     id: "amc-maintenance",
@@ -87,6 +92,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     highlight: "Always Online.",
     subtitle:
       "Preventive health checks, remote & onsite support, and 2-hr to 4-hr priority response for offices and home workstations.",
+    highlights: [
+      "Preventive maintenance & annual health reporting",
+      "Flexible Basic, Standard, Premium & Enterprise SLAs",
+    ],
     ctaLabel: "View AMC Plans",
     ctaHref: "/amc",
     secondaryLabel: "All IT Services",
@@ -103,14 +112,18 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: "Scale Your Team",
     highlight: "From ₹799 / Month.",
     subtitle:
-      "Deploy business-ready Core i5 & Core i7 laptops and complete desktop setups for projects, events, and offices with full maintenance.",
+      "Deploy business-ready Core i5 & Core i7 laptops and complete desktop setups for projects, training events, and offices with maintenance included.",
+    highlights: [
+      "Zero heavy upfront cost — pay monthly & upgrade anytime",
+      "Priority technical support & quick swap coverage",
+    ],
     ctaLabel: "Explore Rentals",
     ctaHref: "/rental",
     secondaryLabel: "Book Rental",
     secondaryHref: "/rental#rental-plans",
     image: "/images/hero-devices.jpg",
     bgGradient: "from-[#081b3b] via-[#0b3578] to-[#1e40af]",
-    offerNote: "Zero Capital Lock-In • Upgrade Anytime",
+    offerNote: "Ideal for Startups, Teams & Events",
   },
   {
     id: "data-recovery-managed",
@@ -118,14 +131,18 @@ export const HERO_SLIDES: HeroSlide[] = [
     tagAccent: "red",
     eyebrow: "Data Recovery • Backup • Microsoft 365",
     title: "Protect & Recover",
-    highlight: "Critical Data.",
+    highlight: "Critical Business Data.",
     subtitle:
-      "Clean sector-level recovery from HDD, SSD, RAID & NAS drives, automated backups, and Microsoft 365 email & Teams deployment.",
-    ctaLabel: "Request Recovery",
+      "Clean sector-level recovery from HDD, SSD, RAID & NAS drives, automated backups, and Microsoft 365 email, Teams & SharePoint setup.",
+    highlights: [
+      "100% confidential handling for personal & enterprise drives",
+      "Managed IT security, MFA & cloud backup protection",
+    ],
+    ctaLabel: "Request Data Recovery",
     ctaHref: "/book-doorstep?service=Data%20Recovery",
     secondaryLabel: "Explore IT Services",
     secondaryHref: "/services",
-    image: "/images/product-desktop-bundle.jpg",
+    image: "/images/doorstep-illustration.jpg",
     bgGradient: "from-[#072452] via-[#0a3c8f] to-[#0284c7]",
     offerNote: "100% Confidential • Enterprise Standards",
   },

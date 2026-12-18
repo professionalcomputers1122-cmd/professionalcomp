@@ -76,239 +76,137 @@ export default function HomeBanners() {
         </div>
       </div>
 
-      {/* 2. Large Side Banners + Wide Center Hero Carousel (exact proportional tracks) */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-4 pb-5">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_2.58fr_1fr] gap-3 xl:gap-4 items-stretch">
-          {/* Left Large Side Service Banner (Desktop) */}
-          <Link
-            href="/book-doorstep"
-            className="hidden lg:flex flex-col justify-between group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-b from-[#eef4ff] via-white to-[#e6f0ff] shadow-xs hover:shadow-md transition aspect-[620/1000] p-4"
-          >
-            <div className="space-y-1.5">
-              <span className="inline-block px-2.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold uppercase tracking-wider">
-                30–40 Mins ETA
-              </span>
-              <div className="text-[11px] font-bold text-[#0b63e5] uppercase tracking-wide">
-                Doorstep IT Support
-              </div>
-              <h3 className="text-lg xl:text-xl font-extrabold text-[#0f1e3a] leading-tight">
-                Laptop &amp; PC Service at Home
-              </h3>
-              <p className="text-[11px] text-[#4b5e7c] leading-snug">
-                Screen, Battery, SSD &amp; OS Optimization
-              </p>
-            </div>
-
-            <div className="my-2 rounded-xl overflow-hidden border border-[#dce6f7] bg-white">
-              <img
-                src="/images/doorstep-illustration.jpg"
-                alt="Doorstep technician IT support"
-                className="w-full h-36 xl:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            <div className="rounded-xl bg-[#072452] text-white p-3 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-[10px] text-blue-200 font-semibold">
-                  Live Tracking
-                </div>
-                <div className="text-sm font-extrabold">Fast Visit</div>
-              </div>
-              <span className="px-2.5 py-1.5 rounded-lg bg-[#0b63e5] group-hover:bg-blue-500 text-white text-[11px] font-extrabold whitespace-nowrap">
-                Book Now &rsaquo;
-              </span>
-            </div>
-          </Link>
-
-          {/* Center Wide Interactive Service Carousel */}
-          <div
-            className="relative rounded-xl overflow-hidden border border-slate-200 bg-[#06152e] shadow-sm flex flex-col lg:block"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            <div className="relative w-full min-h-[300px] sm:min-h-[340px] lg:aspect-[1400/875]">
-              {HERO_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.id}
-                  aria-hidden={idx !== activeSlide}
-                  className={`absolute inset-0 bg-gradient-to-br ${slide.bgGradient} transition-opacity duration-300 flex items-center ${
-                    idx === activeSlide
-                      ? "opacity-100 z-10"
-                      : "opacity-0 z-0 pointer-events-none"
-                  }`}
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center w-full h-full px-5 sm:px-7 py-4 pb-12">
-                    <div className="sm:col-span-7 space-y-1.5 sm:space-y-2 text-white z-10">
+      {/* 2. Full-Width Service Hero Carousel (Side banners removed for wide spacious presentation) */}
+      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 pb-5">
+        <div
+          className="relative rounded-2xl overflow-hidden border border-slate-200 bg-[#06152e] shadow-lg"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="relative w-full min-h-[380px] sm:min-h-[420px] lg:min-h-[440px]">
+            {HERO_SLIDES.map((slide, idx) => (
+              <div
+                key={slide.id}
+                aria-hidden={idx !== activeSlide}
+                className={`absolute inset-0 bg-gradient-to-br ${slide.bgGradient} transition-opacity duration-300 flex items-center ${
+                  idx === activeSlide
+                    ? "opacity-100 z-10"
+                    : "opacity-0 z-0 pointer-events-none"
+                }`}
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center w-full h-full px-6 sm:px-10 lg:px-12 pt-7 pb-16">
+                  <div className="lg:col-span-7 space-y-3 text-white z-10">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${TAG_COLORS[slide.tagAccent]}`}
+                        className={`inline-block px-3 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider ${TAG_COLORS[slide.tagAccent]}`}
                       >
                         {slide.tag}
                       </span>
-                      <div className="text-[11px] font-semibold text-blue-200 uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-blue-200 uppercase tracking-wider">
                         {slide.eyebrow}
-                      </div>
-                      <h2 className="text-xl sm:text-2xl xl:text-[32px] font-extrabold leading-[1.12]">
-                        {slide.title}{" "}
-                        <span className="block text-sky-300">{slide.highlight}</span>
-                      </h2>
-                      <p className="text-xs sm:text-[13px] text-blue-100 max-w-md leading-snug line-clamp-2">
-                        {slide.subtitle}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <Link
-                          href={slide.ctaHref}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-extrabold uppercase tracking-wide shadow transition whitespace-nowrap"
-                        >
-                          <span>{slide.ctaLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                        <Link
-                          href={slide.secondaryHref}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide transition whitespace-nowrap"
-                        >
-                          <span>{slide.secondaryLabel}</span>
-                        </Link>
-                      </div>
-                      <div className="text-[10px] sm:text-[11px] text-blue-200/90 font-medium">
-                        {slide.offerNote}
-                      </div>
+                      </span>
                     </div>
 
-                    <div className="hidden sm:block sm:col-span-5 h-full max-h-[270px]">
-                      <div className="w-full h-full rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-white/5">
-                        <img
-                          src={slide.image}
-                          alt={slide.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                    <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight">
+                      {slide.title}{" "}
+                      <span className="text-sky-300 block sm:inline">
+                        {slide.highlight}
+                      </span>
+                    </h2>
+
+                    <p className="text-xs sm:text-sm lg:text-[15px] text-blue-100 max-w-2xl leading-relaxed">
+                      {slide.subtitle}
+                    </p>
+
+                    <ul className="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 max-w-2xl">
+                      {slide.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 text-xs text-blue-50 font-medium"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <Link
+                        href={slide.ctaHref}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow-md transition whitespace-nowrap"
+                      >
+                        <span>{slide.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href={slide.secondaryHref}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-wide transition whitespace-nowrap"
+                      >
+                        <span>{slide.secondaryLabel}</span>
+                      </Link>
+                      <span className="hidden xl:inline-block text-xs text-blue-200/90 font-medium pl-2">
+                        {slide.offerNote}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="hidden lg:block lg:col-span-5">
+                    <div className="w-full h-[300px] xl:h-[330px] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#071f46]">
+                      <img
+                        src={slide.image}
+                        alt={slide.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   </div>
                 </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Navigation Bar — Dedicated 56px bottom padding clears all slide content */}
+          <div className="absolute bottom-3.5 inset-x-6 z-20 flex items-center justify-between pointer-events-none">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-xs pointer-events-auto">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeSlide
+                      ? "w-7 bg-red-500"
+                      : "w-2 bg-white/60 hover:bg-white"
+                  }`}
+                />
               ))}
             </div>
 
-            {/* Controls: Static bar below on mobile (<lg), floating bottom corner bar on desktop (>=lg) */}
-            <div className="bg-[#06152e] lg:bg-transparent px-3 py-2 lg:p-0 lg:absolute lg:bottom-2.5 lg:inset-x-3 z-20 flex items-center justify-between lg:pointer-events-none">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-xs pointer-events-auto">
-                {HERO_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActiveSlide(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      idx === activeSlide
-                        ? "w-6 bg-red-500"
-                        : "w-2 bg-white/60 hover:bg-white"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <div className="flex items-center gap-1.5 pointer-events-auto">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveSlide(
-                      (prev) =>
-                        (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                    )
-                  }
-                  aria-label="Previous slide"
-                  className="w-8 h-8 rounded-full bg-[#111827]/85 hover:bg-[#111827] border border-white/20 text-white flex items-center justify-center shadow-md transition cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
-                  }
-                  aria-label="Next slide"
-                  className="w-8 h-8 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-md transition cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+            <div className="flex items-center gap-2 pointer-events-auto">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide(
+                    (prev) =>
+                      (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                  )
+                }
+                aria-label="Previous slide"
+                className="w-9 h-9 rounded-full bg-[#111827]/85 hover:bg-[#111827] border border-white/20 text-white flex items-center justify-center shadow-md transition cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+                }
+                aria-label="Next slide"
+                className="w-9 h-9 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-md transition cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
-          </div>
-
-          {/* Right Large Side Service Banner (Desktop) */}
-          <Link
-            href="/amc"
-            className="hidden lg:flex flex-col justify-between group rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-b from-[#072452] via-[#0a3575] to-[#0b4fb5] text-white shadow-xs hover:shadow-md transition aspect-[620/1000] p-4"
-          >
-            <div className="space-y-1.5">
-              <span className="inline-block px-2.5 py-0.5 rounded bg-amber-400 text-[#0f172a] text-[10px] font-extrabold uppercase tracking-wider">
-                Most Popular
-              </span>
-              <div className="text-[11px] font-bold text-blue-200 uppercase tracking-wide">
-                Annual Maintenance
-              </div>
-              <h3 className="text-lg xl:text-xl font-extrabold leading-tight">
-                AMC &amp; Office Care Plans
-              </h3>
-              <p className="text-[11px] text-blue-100 leading-snug">
-                Preventive Checkups • 4-Hr Priority SLA
-              </p>
-            </div>
-
-            <div className="my-2 rounded-xl overflow-hidden border border-white/20 bg-white">
-              <img
-                src="/images/tech-desktop-repair.jpg"
-                alt="Annual maintenance contract desktop care"
-                className="w-full h-36 xl:h-40 object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            <div className="rounded-xl bg-white/10 border border-white/20 p-3 flex items-center justify-between gap-2">
-              <div>
-                <div className="text-[10px] text-blue-200 font-semibold">
-                  Starts At
-                </div>
-                <div className="text-sm font-extrabold">₹2,999 / Yr</div>
-              </div>
-              <span className="px-2.5 py-1.5 rounded-lg bg-amber-400 group-hover:bg-amber-300 text-[#0f172a] text-[11px] font-extrabold whitespace-nowrap">
-                View Plans &rsaquo;
-              </span>
-            </div>
-          </Link>
-
-          {/* Mobile/Tablet Side Service Cards */}
-          <div className="grid grid-cols-2 gap-3 lg:hidden">
-            <Link
-              href="/book-doorstep"
-              className="rounded-xl overflow-hidden border border-slate-200 bg-white p-3.5 shadow-xs flex flex-col justify-between gap-2"
-            >
-              <div>
-                <span className="inline-block px-2 py-0.5 rounded bg-emerald-500 text-white text-[9px] font-extrabold uppercase">
-                  30–40 Mins ETA
-                </span>
-                <h3 className="text-sm font-extrabold text-[#0f1e3a] mt-1">
-                  Doorstep Service
-                </h3>
-              </div>
-              <span className="text-xs font-bold text-[#0b63e5]">
-                Book Now &rarr;
-              </span>
-            </Link>
-            <Link
-              href="/amc"
-              className="rounded-xl overflow-hidden border border-slate-200 bg-[#072452] text-white p-3.5 shadow-xs flex flex-col justify-between gap-2"
-            >
-              <div>
-                <span className="inline-block px-2 py-0.5 rounded bg-amber-400 text-[#0f172a] text-[9px] font-extrabold uppercase">
-                  From ₹2,999/Yr
-                </span>
-                <h3 className="text-sm font-extrabold mt-1">
-                  AMC Care Plans
-                </h3>
-              </div>
-              <span className="text-xs font-bold text-blue-200">
-                View Plans &rarr;
-              </span>
-            </Link>
           </div>
         </div>
       </section>
