@@ -50,6 +50,7 @@ export interface FeaturedServiceCard {
 
 export const TICKER_ITEMS = [
   "DOORSTEP LAPTOP & DESKTOP SERVICE — 30 TO 40 MINS ETA",
+  "100% GENUINE OEM SPARES — LAPTOP SCREENS, BATTERIES, KEYBOARDS & ADAPTERS",
   "DATA RECOVERY & BACKUP PROTECTION FOR HDD, SSD, RAID & NAS",
   "ANNUAL MAINTENANCE CONTRACTS (AMC) STARTING ₹2,999 / YEAR",
   "FLEXIBLE BUSINESS RENTALS STARTING ₹799 / MONTH",
@@ -134,6 +135,25 @@ export const HERO_SLIDES: HeroSlide[] = [
     offerNote: "100% Confidential • Enterprise Standards",
   },
   {
+    id: "genuine-spares-banner",
+    tag: "GENUINE OEM SPARES",
+    eyebrow: "Batteries • Displays • Keyboards • NVMe & Adapters",
+    title: "100% Genuine Laptop",
+    highlight: "& Desktop Spare Parts.",
+    subtitle:
+      "Original OEM laptop batteries, FHD IPS screens, backlit keyboards, NVMe SSDs, DDR5 RAM & adapters — supplied with manufacturer warranty & doorstep fitting.",
+    highlights: [
+      "Original Dell, HP, Lenovo & ASUS replacement spares",
+      "Certified engineer fitting & testing warranty included",
+    ],
+    ctaLabel: "Browse Genuine Spares",
+    ctaHref: "/shop?category=Components",
+    secondaryLabel: "Book Spare Replacement",
+    secondaryHref: "/book-doorstep?service=Spare%20Parts%20Replacement",
+    image: "/images/genuine-spares-hero.jpg",
+    offerNote: "100% Original Spares • Warranty Backed",
+  },
+  {
     id: "gaming-upgrade-software",
     tag: "SYSTEM UPGRADES & SOFTWARE",
     eyebrow: "Gaming Upgrades • Antivirus • Genuine OS",
@@ -177,13 +197,13 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
   },
   {
     id: "data-recovery-banner",
-    badge: "03 • DATA PROTECTION",
-    title: "Backup & Security",
-    subtitle: "Automated cloud & local drive backup",
-    highlightText: "Confidential Sector-Level Recovery",
-    ctaLabel: "Book Backup",
-    href: "/book-doorstep?service=Data%20Backup%20%26%20Protection",
-    image: "/images/service-backup.jpg",
+    badge: "03 • GENUINE SPARES",
+    title: "Genuine Spares",
+    subtitle: "OEM batteries, screens & adapters",
+    highlightText: "100% Original Warranty-Backed Spares",
+    ctaLabel: "Browse Spares",
+    href: "/shop?category=Components",
+    image: "/images/genuine-spares-card.jpg",
   },
   {
     id: "rental-solutions-banner",
@@ -200,9 +220,9 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
 export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
   {
     id: "sq-svc-1",
-    badge: "05 • RECOVERY",
-    title: "Data Recovery",
-    subtitle: "HDD, SSD, RAID & NAS recovery",
+    badge: "05 • DATA & BACKUP",
+    title: "Recovery & Backup",
+    subtitle: "HDD, SSD, RAID recovery & backup",
     ctaLabel: "Learn More",
     href: "/book-doorstep?service=Data%20Recovery",
     image: "/images/service-recovery.jpg",
@@ -238,8 +258,8 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
 
 export const SERVICE_CATEGORY_TILES = [
   { label: "Doorstep Repair", href: "/book-doorstep", iconKey: "truck" as const },
-  { label: "Data Recovery", href: "/book-doorstep?service=Data%20Recovery", iconKey: "storage" as const },
-  { label: "Data Backup", href: "/book-doorstep?service=Data%20Backup%20%26%20Protection", iconKey: "database" as const },
+  { label: "Genuine Spares", href: "/shop?category=Components", iconKey: "package" as const },
+  { label: "Recovery & Backup", href: "/book-doorstep?service=Data%20Recovery", iconKey: "storage" as const },
   { label: "AMC Plans", href: "/amc", iconKey: "shield" as const },
   { label: "Device Rental", href: "/rental", iconKey: "laptop" as const },
   { label: "Microsoft 365", href: "/book-doorstep?service=Microsoft%20365%20Setup", iconKey: "grid" as const },

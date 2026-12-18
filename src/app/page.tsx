@@ -21,6 +21,7 @@ import {
 import { COMPANY_INFO } from "@/data/mockData";
 import { GoogleLogo, GoogleStars } from "@/components/GoogleRatingBadge";
 import HomeBanners from "@/components/HomeBanners";
+import HomeShopSection from "@/components/HomeShopSection";
 
 export default function HomePage() {
   const homeServices = [
@@ -79,6 +80,9 @@ export default function HomePage() {
     <div className="bg-[#f5f7fa]">
       {/* Exact Banner Layout — Updated to Showcase Services */}
       <HomeBanners />
+
+      {/* Featured Shop Products & Genuine Spares on Home Page */}
+      <HomeShopSection />
 
       {/* 6-Item Feature Strip */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-4">

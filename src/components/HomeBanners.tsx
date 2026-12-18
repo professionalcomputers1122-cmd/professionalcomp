@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Wrench,
   Cpu,
+  Package,
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const SERVICE_ICON_MAP = {
   grid: LayoutGrid,
   wrench: Wrench,
   cpu: Cpu,
+  package: Package,
 };
 
 export default function HomeBanners() {
