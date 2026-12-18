@@ -15,7 +15,6 @@ import {
   MapPin,
   ArrowRight,
   CheckCircle2,
-  Phone,
 } from "lucide-react";
 import {
   TICKER_ITEMS,
@@ -25,7 +24,6 @@ import {
   SERVICE_CATEGORY_TILES,
   FEATURED_SERVICES,
 } from "@/data/homeBannersData";
-import { COMPANY_INFO } from "@/data/mockData";
 
 const SERVICE_ICON_MAP = {
   truck: Truck,
@@ -205,83 +203,10 @@ export default function HomeBanners() {
         </div>
       </section>
 
-      {/* 3. 2-Column Corporate Horizontal Service Cards (2 rows x 2) */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {DUAL_SERVICE_BANNERS.map((banner) => (
-            <Link
-              key={banner.id}
-              href={banner.href}
-              className="group rounded-xl overflow-hidden border border-slate-200 border-l-4 border-l-[#0b63e5] bg-white shadow-xs hover:shadow-md hover:border-slate-300 transition p-5 sm:p-6 flex items-center justify-between gap-5"
-            >
-              <div className="space-y-2 flex-1">
-                <span className="inline-block px-2.5 py-0.5 rounded bg-slate-100 text-[#0b63e5] text-[10px] font-bold uppercase tracking-wider">
-                  {banner.badge}
-                </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#0f1e3a] leading-snug">
-                  {banner.title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {banner.subtitle}
-                </p>
-                <div className="text-xs font-bold text-[#0f1e3a]">
-                  {banner.highlightText}
-                </div>
-                <div className="pt-1">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b63e5] group-hover:gap-2.5 transition-all">
-                    <span>{banner.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
-              <div className="w-28 sm:w-36 h-28 sm:h-32 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 shrink-0">
-                <img
-                  src={banner.image}
-                  alt={banner.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Full-Width Corporate Spotlight Banner */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-5">
-        <div className="rounded-xl overflow-hidden border border-slate-800 corporate-dark-grid text-white shadow-md p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center lg:text-left">
-            <span className="inline-block px-3 py-0.5 rounded bg-white/10 border border-white/15 text-slate-200 text-[10px] font-bold uppercase tracking-wider">
-              DOORSTEP REPAIR &bull; DATA RECOVERY &bull; AMC &bull; RENTALS
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Complete Enterprise &amp; Home IT Support
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-              Need urgent laptop repair, confidential data recovery, business AMC, or team rentals? Connect with our certified specialists today.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <Link
-              href="/book-doorstep"
-              className="px-5 py-2.5 rounded-lg bg-[#0b63e5] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold tracking-wide shadow transition"
-            >
-              Book Doorstep Service &rsaquo;
-            </Link>
-            <a
-              href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-white text-[#0f1e3a] hover:bg-slate-100 text-xs sm:text-sm font-bold transition"
-            >
-              <Phone className="w-4 h-4 text-[#0b63e5]" />
-              <span>Call {COMPANY_INFO.phone}</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. 4-Column Square Corporate Service Cards */}
+      {/* 3. Unified 01–08 Corporate Service Cards (4 columns x 2 rows, identical sizing) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {SQUARE_SERVICE_BANNERS.map((card) => (
+          {[...DUAL_SERVICE_BANNERS, ...SQUARE_SERVICE_BANNERS].map((card) => (
             <Link
               key={card.id}
               href={card.href}
@@ -294,7 +219,7 @@ export default function HomeBanners() {
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0f1e3a] leading-tight">
                   {card.title}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-slate-600">
+                <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-1">
                   {card.subtitle}
                 </p>
               </div>
