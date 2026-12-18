@@ -15,6 +15,7 @@ import {
   SQUARE_SERVICE_BANNERS,
   FEATURED_SERVICES,
 } from "@/data/homeBannersData";
+import BrandLogoMarquee from "@/components/BrandLogoMarquee";
 
 export default function HomeBanners() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -195,6 +196,9 @@ export default function HomeBanners() {
           </div>
         </div>
       </section>
+
+      {/* Brand Partner & Service Logo Slider */}
+      <BrandLogoMarquee />
 
       {/* 3. Unified 01–08 Corporate Service Cards (4 columns x 2 rows, identical sizing) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
