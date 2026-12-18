@@ -573,7 +573,7 @@ export const COMPANY_INFO = {
   phone: "+91 6380488373",
   whatsapp: "6380488373",
   whatsappDisplay: "+91 6380488373",
-  email: "support@theprofessionalcomputers.com",
+  email: "pcsupport@theprofessionalcomputers.com",
   area: "Pan-India & Worldwide",
   hours: "Mon – Sat, 9:00 AM – 8:00 PM",
 };
