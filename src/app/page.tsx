@@ -5,97 +5,294 @@ import Link from "next/link";
 import {
   ShieldCheck,
   ShoppingCart,
+  CalendarCheck,
   Truck,
   Headphones,
   Lock,
   Settings,
   Laptop,
   Handshake,
+  CheckCircle2,
   ArrowRight,
   Wrench,
   MapPin,
   FileText,
-  Star,
+  HardDrive,
+  Database,
+  LayoutGrid,
   Award,
   Clock,
 } from "lucide-react";
-import { PRODUCTS, COMPANY_INFO } from "@/data/mockData";
-import { useStore } from "@/context/StoreContext";
+import { COMPANY_INFO } from "@/data/mockData";
 import { GoogleLogo, GoogleStars } from "@/components/GoogleRatingBadge";
-import HomeBanners from "@/components/HomeBanners";
 
 export default function HomePage() {
-  const { addToCart } = useStore();
-
-  const homeServices = [
-    {
-      title: "Shop",
-      desc: "Buy the latest laptops, desktops & accessories",
-      cta: "Shop Now",
-      href: "/shop",
-      img: "/images/product-laptop-silver.jpg",
-      icon: null,
-    },
-    {
-      title: "Service",
-      desc: "Professional repair & technical support",
-      cta: "Book Service",
-      href: "/services",
-      img: null,
-      icon: Wrench,
-    },
-    {
-      title: "AMC",
-      desc: "Annual Maintenance for worry-free IT",
-      cta: "View Plans",
-      href: "/amc",
-      img: null,
-      icon: ShieldCheck,
-    },
-    {
-      title: "Rental",
-      desc: "Rent laptops & desktops for your needs",
-      cta: "Book Rental",
-      href: "/rental",
-      img: "/images/product-desktop-bundle.jpg",
-      icon: null,
-    },
+  const quickServices = [
     {
       title: "Book Door Step",
-      desc: "Get support at your doorstep",
+      desc: "Certified technician support at your home or office",
       cta: "Book Now",
       href: "/book-doorstep",
-      img: null,
       icon: Truck,
     },
     {
-      title: "Track Your Service",
-      desc: "Check the status of your service request",
+      title: "IT Services",
+      desc: "Data recovery, Microsoft 365 & managed IT care",
+      cta: "Explore Services",
+      href: "/services",
+      icon: Wrench,
+    },
+    {
+      title: "AMC Plans",
+      desc: "Annual maintenance contracts for zero downtime",
+      cta: "View Plans",
+      href: "/amc",
+      icon: ShieldCheck,
+    },
+    {
+      title: "Device Rental",
+      desc: "Flexible monthly laptop & desktop rentals",
+      cta: "Book Rental",
+      href: "/rental",
+      icon: Laptop,
+    },
+    {
+      title: "Track Service",
+      desc: "Check real-time repair milestones by ticket ID",
       cta: "Track Now",
       href: "/track-service",
-      img: null,
       icon: MapPin,
     },
     {
-      title: "Blog",
-      desc: "Tech tips, updates & expert advice",
+      title: "Hardware Shop",
+      desc: "Genuine business laptops, desktops & upgrades",
+      cta: "Visit Shop",
+      href: "/shop",
+      icon: ShoppingCart,
+    },
+    {
+      title: "Tech Blog",
+      desc: "IT security guides, maintenance tips & updates",
       cta: "Read Blog",
       href: "/blog",
-      img: null,
       icon: FileText,
     },
   ];
 
-  const featuredHardware = [PRODUCTS[0], PRODUCTS[2], PRODUCTS[5], PRODUCTS[6]];
+  const detailedServicesShowcase = [
+    {
+      number: "01",
+      badge: "30–40 Mins ETA",
+      title: "Doorstep Laptop & Desktop Service",
+      description:
+        "Skip carrying your device to a workshop. Our certified IT technicians arrive at your doorstep for laptop repairs, NVMe SSD & RAM upgrades, thermal servicing, and OS optimization.",
+      highlights: [
+        "Fast doorstep diagnosis & transparent upfront quote",
+        "Genuine replacement screens, batteries, keyboards & SSDs",
+        "Online ticket tracking & service warranty included",
+      ],
+      ctaLabel: "Book Doorstep Service",
+      ctaHref: "/book-doorstep",
+      secondaryLabel: "Check Pincode Availability",
+      secondaryHref: "/book-doorstep",
+      image: "/images/tech-laptop-repair.jpg",
+      imageAlt: "IT technician servicing laptop at customer doorstep",
+      Icon: Truck,
+    },
+    {
+      number: "02",
+      badge: "Sector-Level Care",
+      title: "Data Recovery & Backup Protection",
+      description:
+        "Recover accidentally deleted files, formatted partitions, and failing HDD, SSD, RAID, or NAS drives—and protect your business with automated cloud and local backup setups.",
+      highlights: [
+        "Safe recovery from HDD, NVMe SSD, USB & RAID arrays",
+        "Encrypted backup strategies against ransomware & drive failure",
+        "Strict data privacy & confidentiality handling",
+      ],
+      ctaLabel: "Request Data Recovery",
+      ctaHref: "/book-doorstep?service=Data%20Recovery",
+      secondaryLabel: "All IT Services",
+      secondaryHref: "/services",
+      image: "/images/doorstep-illustration.jpg",
+      imageAlt: "Data recovery and doorstep protection service",
+      Icon: HardDrive,
+    },
+    {
+      number: "03",
+      badge: "Plans from ₹2,999 / Year",
+      title: "Annual Maintenance Contracts (AMC)",
+      description:
+        "Keep every computer, workstation, and office network running without unexpected downtime. Choose Basic, Standard, Premium, or Enterprise SLA coverage.",
+      highlights: [
+        "Scheduled preventive health checks & thermal cleaning",
+        "Priority 2-hr to 4-hr remote & onsite response",
+        "Annual performance & hardware health reporting",
+      ],
+      ctaLabel: "View AMC Plans",
+      ctaHref: "/amc",
+      secondaryLabel: "Compare Plans",
+      secondaryHref: "/amc#amc-plans",
+      image: "/images/tech-desktop-repair.jpg",
+      imageAlt: "Preventive desktop maintenance under AMC plan",
+      Icon: ShieldCheck,
+    },
+    {
+      number: "04",
+      badge: "From ₹799 / Month",
+      title: "Laptop & Desktop Rental Solutions",
+      description:
+        "Scale your team, training batch, or short-term project without heavy upfront hardware costs. Business-ready Core i5 & Core i7 laptops and complete desktop setups ready to deploy.",
+      highlights: [
+        "Flexible monthly tenure with zero large capital lock-in",
+        "Full technical support & maintenance included",
+        "Easy hardware upgrades or swap-outs as your team grows",
+      ],
+      ctaLabel: "Explore Rental Plans",
+      ctaHref: "/rental",
+      secondaryLabel: "Book Business Rental",
+      secondaryHref: "/rental#rental-plans",
+      image: "/images/hero-devices.jpg",
+      imageAlt: "Laptop and desktop setups available for monthly rental",
+      Icon: Laptop,
+    },
+    {
+      number: "05",
+      badge: "Cloud & SMB Ready",
+      title: "Managed IT & Microsoft 365 Solutions",
+      description:
+        "Empower your business with Microsoft 365 (Business Email, Teams, SharePoint), Wi-Fi & firewall security, endpoint protection, and proactive IT administration.",
+      highlights: [
+        "Seamless Microsoft 365 migration, licensing & MFA security",
+        "Office networking, Wi-Fi 6 & shared printer setup",
+        "Dedicated remote helpdesk for startups & growing teams",
+      ],
+      ctaLabel: "Explore Managed IT",
+      ctaHref: "/services",
+      secondaryLabel: "Book IT Consultation",
+      secondaryHref: "/book-doorstep?service=Microsoft%20365%20Setup",
+      image: "/images/product-desktop-bundle.jpg",
+      imageAlt: "Managed office workstation and IT infrastructure",
+      Icon: LayoutGrid,
+    },
+    {
+      number: "06",
+      badge: "Live Updates",
+      title: "Real-Time Service Tracking & Customer Portal",
+      description:
+        "Never wonder about your repair status. Enter your simple numeric ticket ID to watch every milestone from Request Received and Diagnosis to Quality Check and Delivery.",
+      highlights: [
+        "5-step transparent repair progress timeline",
+        "Assigned technician name, contact & diagnostic notes",
+        "All service tickets, orders & AMC info in one Customer Dashboard",
+      ],
+      ctaLabel: "Track Your Service",
+      ctaHref: "/track-service",
+      secondaryLabel: "Open Customer Dashboard",
+      secondaryHref: "/dashboard",
+      image: "/images/product-monitor.jpg",
+      imageAlt: "Service tracking and customer portal dashboard",
+      Icon: Database,
+    },
+  ];
 
   return (
-    <div className="bg-[#f5f7fa]">
-      {/* Computech-inspired Large Side Banners, Hero Carousel & Retail Offers */}
-      <HomeBanners />
+    <div className="bg-[#f4f7fc]">
+      {/* Hero Banner */}
+      <section className="hero-gradient relative overflow-hidden border-b border-[#dde8fa]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 lg:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-5 space-y-5 z-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#d6e4fb] text-xs font-semibold text-[#1d3969] shadow-xs">
+                <ShieldCheck className="w-4 h-4 text-[#0b63e5]" />
+                <span>Trusted IT Partner – Worldwide</span>
+              </div>
 
-      {/* 6-Item Feature Strip */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-extrabold text-[#0f1e3a] leading-[1.12] tracking-tight">
+                Your Complete{" "}
+                <span className="text-[#0b63e5] block">IT Solutions Partner</span>
+              </h1>
+
+              <p className="text-base sm:text-lg font-semibold text-[#1b3158]">
+                Service &bull; Support &bull; AMC &bull; Rental &bull; Grow
+              </p>
+
+              <p className="text-sm sm:text-[15px] text-[#4b5e7c] max-w-md leading-relaxed">
+                From doorstep repairs and data recovery to annual maintenance plans and business rentals, we keep your systems running reliably.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/book-doorstep"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0b63e5] hover:bg-[#094ec0] text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition"
+                >
+                  <CalendarCheck className="w-4 h-4" />
+                  <span>Book Door Step Service</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#eef4ff] text-[#0f1e3a] border border-[#c7daf8] font-semibold text-sm shadow-xs transition"
+                >
+                  <Wrench className="w-4 h-4 text-[#0b63e5]" />
+                  <span>View All Services</span>
+                </Link>
+              </div>
+
+              <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-2xl bg-white/90 border border-[#d6e4fb] shadow-xs text-xs font-bold text-[#0f1e3a]">
+                <span>1,500+ Happy Customers</span>
+                <span className="text-slate-300">|</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <GoogleLogo className="w-4 h-4 shrink-0" />
+                  <span>5/5</span>
+                  <GoogleStars count={5} />
+                  <span className="text-[#4b5e7c] font-semibold">Google Reviews</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Center Visual */}
+            <div className="lg:col-span-5 relative">
+              <div className="rounded-3xl overflow-hidden shadow-xl border border-white/80 bg-white">
+                <img
+                  src="/images/tech-laptop-repair.jpg"
+                  alt="Certified IT engineer providing laptop and desktop support"
+                  className="w-full h-[270px] sm:h-[330px] object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Right Script Accent & Trust Points */}
+            <div className="lg:col-span-2 flex flex-row lg:flex-col items-start justify-between gap-4">
+              <div className="font-script text-2xl sm:text-3xl text-[#0b63e5] leading-tight -rotate-3">
+                Smart Solutions.
+                <span className="block underline decoration-blue-400/70 underline-offset-4">
+                  Better Tomorrow.
+                </span>
+              </div>
+              <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-[#1d2d4a]">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0b63e5] shrink-0" />
+                  <span>Expert Support</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0b63e5] shrink-0" />
+                  <span>Fast Doorstep ETA</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#0b63e5] shrink-0" />
+                  <span>Secure &amp; Reliable</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Floating 6-Item Feature Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-20">
+        <div className="bg-white rounded-2xl card-shadow border border-[#dce6f7] p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
             { Icon: Truck, label: "Fast Door-Step Service" },
             { Icon: Headphones, label: "Expert Support 24/7" },
@@ -119,8 +316,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Our Services 7-Card Showcase */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 py-10">
+      {/* Quick 7-Card Solutions Overview */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-6">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden sm:block h-px w-24 bg-[#c9d9f3]" />
@@ -135,7 +332,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-          {homeServices.map((item) => {
+          {quickServices.map((item) => {
             const IconComp = item.icon;
             return (
               <Link
@@ -143,20 +340,10 @@ export default function HomePage() {
                 href={item.href}
                 className="bg-white rounded-2xl border border-[#dce6f7] p-4 card-shadow hover:border-[#0b63e5] hover:-translate-y-1 transition flex flex-col items-center text-center group"
               >
-                <div className="h-20 w-full flex items-center justify-center mb-3">
-                  {item.img ? (
-                    <img
-                      src={item.img}
-                      alt={item.title}
-                      className="h-18 w-auto object-contain rounded-lg"
-                    />
-                  ) : (
-                    IconComp && (
-                      <div className="w-14 h-14 rounded-2xl bg-[#eef4ff] group-hover:bg-[#0b63e5] text-[#0b63e5] group-hover:text-white flex items-center justify-center transition">
-                        <IconComp className="w-7 h-7" />
-                      </div>
-                    )
-                  )}
+                <div className="h-16 w-full flex items-center justify-center mb-3">
+                  <div className="w-14 h-14 rounded-2xl bg-[#eef4ff] group-hover:bg-[#0b63e5] text-[#0b63e5] group-hover:text-white flex items-center justify-center transition">
+                    <IconComp className="w-7 h-7" />
+                  </div>
                 </div>
                 <h3 className="font-bold text-base text-[#0f1e3a] mb-1">
                   {item.title}
@@ -174,86 +361,120 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products Preview */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      {/* One-by-One Detailed Service Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-2">
           <div>
-            <h2 className="text-2xl font-extrabold text-[#0f1e3a]">
-              Featured <span className="text-[#0b63e5]">Laptops &amp; Gear</span>
+            <span className="inline-block px-3 py-1 rounded-full bg-[#eef4ff] text-[#0b63e5] text-xs font-bold mb-2">
+              Service Showcase
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f1e3a]">
+              Explore Each Service{" "}
+              <span className="text-[#0b63e5]">One by One</span>
             </h2>
-            <p className="text-sm text-[#4b5e7c]">
-              Genuine hardware with 1-year warranty and expert local support
+            <p className="text-sm text-[#4b5e7c] mt-1">
+              Dedicated IT solutions tailored for home users, professionals, and growing businesses
             </p>
           </div>
           <Link
-            href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b63e5] hover:underline"
+            href="/services"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b63e5] hover:underline shrink-0"
           >
-            <span>Browse All Products</span>
+            <span>See All 9 IT Services</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredHardware.map((product) => (
-            <div
-              key={product.id}
-              className="bg-white rounded-2xl border border-[#dce6f7] p-4 card-shadow flex flex-col"
-            >
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  In Stock
-                </span>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-500 text-white">
-                  {product.discountPercent}% OFF
-                </span>
-              </div>
-              <div className="h-40 flex items-center justify-center bg-white rounded-xl overflow-hidden mb-3">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-36 w-auto object-contain"
-                />
-              </div>
-              <h3 className="font-bold text-sm text-[#0f1e3a] line-clamp-2 mb-1">
-                {product.name}
-              </h3>
-              <div className="flex items-center gap-1 text-xs text-amber-500 font-semibold mb-2">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span className="text-[#0f1e3a]">{product.rating}</span>
-                <span className="text-[#4b5e7c] font-normal">
-                  ({product.reviews} reviews)
-                </span>
-              </div>
-              <div className="flex items-baseline gap-2 mb-3 mt-auto">
-                <span className="text-lg font-extrabold text-[#0f1e3a]">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </span>
-                <span className="text-xs text-slate-400 line-through">
-                  ₹{product.originalPrice.toLocaleString("en-IN")}
-                </span>
-              </div>
-              <button
-                onClick={() => addToCart(product)}
-                className="w-full py-2.5 rounded-xl bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+        <div className="space-y-6">
+          {detailedServicesShowcase.map((service, index) => {
+            const Icon = service.Icon;
+            const imageFirst = index % 2 === 1;
+            return (
+              <div
+                key={service.number}
+                className="bg-white rounded-3xl border border-[#dce6f7] p-5 sm:p-8 card-shadow hover:border-[#0b63e5]/60 transition"
               >
-                <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Add to Cart</span>
-              </button>
-            </div>
-          ))}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                  {/* Image Column */}
+                  <div
+                    className={`lg:col-span-5 ${
+                      imageFirst ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <div className="rounded-2xl overflow-hidden border border-[#e3ecfa] bg-[#f8fbff] shadow-sm">
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        className="w-full h-56 sm:h-64 object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Content Column */}
+                  <div
+                    className={`lg:col-span-7 space-y-4 ${
+                      imageFirst ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#072452] text-white text-xs font-extrabold">
+                        <span>{service.number}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef4ff] text-[#0b63e5] text-xs font-bold">
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{service.badge}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a]">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-sm text-[#4b5e7c] leading-relaxed">
+                      {service.description}
+                    </p>
+
+                    <ul className="space-y-2 text-xs sm:text-sm font-semibold text-[#1d2d4a]">
+                      {service.highlights.map((point) => (
+                        <li key={point} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#0b63e5] shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        href={service.ctaHref}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs sm:text-sm font-bold shadow-sm transition"
+                      >
+                        <span>{service.ctaLabel}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href={service.secondaryHref}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#c7daf8] hover:bg-[#eef4ff] text-[#0f1e3a] text-xs sm:text-sm font-bold transition"
+                      >
+                        <span>{service.secondaryLabel}</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* Why Choose Us — 4-Pillar Trust Row */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-extrabold text-[#0f1e3a]">
               Why Choose <span className="text-[#0b63e5]">Professional Computers</span>
             </h2>
             <p className="text-sm text-[#4b5e7c] mt-1">
-              Enterprise-grade hardware &amp; rapid local IT service trusted by 1,500+ happy customers
+              Trusted IT support, transparent pricing &amp; rapid service backed by 1,500+ happy customers
             </p>
           </div>
           <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 rounded-2xl bg-white border border-[#d6e4fb] shadow-xs text-xs font-bold text-[#0f1e3a] w-fit">
@@ -271,13 +492,13 @@ export default function HomePage() {
           {[
             {
               Icon: Truck,
-              title: "Same-Day Doorstep",
-              desc: "Rapid technician dispatch & device delivery across Tiruvallur & nearby.",
+              title: "30–40 Mins Doorstep ETA",
+              desc: "Rapid certified technician dispatch in serviceable pincodes with live tracking.",
             },
             {
               Icon: ShieldCheck,
               title: "100% Genuine Parts",
-              desc: "Official brand-warranty laptops, NVMe SSDs & transparent pricing.",
+              desc: "Official warranty components, NVMe SSDs & transparent upfront estimates.",
             },
             {
               Icon: Clock,
@@ -286,8 +507,8 @@ export default function HomePage() {
             },
             {
               Icon: Award,
-              title: "B2B GST & Rentals",
-              desc: "Dedicated corporate billing, office rentals & priority AMC care.",
+              title: "AMC & Business Rentals",
+              desc: "Dedicated office maintenance contracts, rentals & priority SLA support.",
             },
           ].map(({ Icon, title, desc }) => (
             <div
@@ -307,7 +528,7 @@ export default function HomePage() {
       </section>
 
       {/* Bottom CTA Strip */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-14">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
         <div className="navy-gradient rounded-2xl p-6 sm:p-8 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
