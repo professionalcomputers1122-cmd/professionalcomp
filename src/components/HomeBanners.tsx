@@ -12,7 +12,7 @@ import {
   Laptop,
   LayoutGrid,
   Wrench,
-  MapPin,
+  Cpu,
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -33,7 +33,7 @@ const SERVICE_ICON_MAP = {
   laptop: Laptop,
   grid: LayoutGrid,
   wrench: Wrench,
-  mapPin: MapPin,
+  cpu: Cpu,
 };
 
 export default function HomeBanners() {
@@ -232,15 +232,15 @@ export default function HomeBanners() {
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0f1e3a] leading-tight">
                   {card.title}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-1">
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-snug">
                   {card.subtitle}
                 </p>
               </div>
-              <div className="h-24 sm:h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+              <div className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0b63e5] group-hover:gap-2 transition-all">
