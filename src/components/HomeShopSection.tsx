@@ -76,12 +76,12 @@ export default function HomeShopSection() {
               <button
                 type="button"
                 onClick={() => setPreviewProduct(product)}
-                className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-50 mb-3 relative block cursor-pointer text-left"
+                className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-white mb-3 relative block cursor-pointer text-left"
               >
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
                 />
                 {product.video && (
                   <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/75 text-white text-[10px] font-bold shadow-xs">

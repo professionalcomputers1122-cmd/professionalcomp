@@ -215,7 +215,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviews: 152,
     inStock: true,
-    image: "/images/shop-antivirus.jpg",
+    image: "/images/shop-bitdefender.jpg",
     specs: "1 Year • 1 Account • Real-Time Anti-Ransomware & Web Threat Defense",
     badge: "Antivirus",
   },

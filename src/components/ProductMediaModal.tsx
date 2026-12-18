@@ -63,7 +63,7 @@ export default function ProductMediaModal({
               <img
                 src={photos[activePhotoIndex] || product.image}
                 alt={`${product.name} view ${activePhotoIndex + 1}`}
-                className="w-full h-full object-cover bg-white"
+                className="w-full h-full object-contain bg-white"
               />
             )}
           </div>
