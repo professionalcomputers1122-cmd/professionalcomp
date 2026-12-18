@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f7fc;
+  --foreground: #0f1e3a;
+  --brand-navy: #072452;
+  --brand-blue: #0b63e5;
+  --brand-blue-hover: #094ec0;
+  --brand-sky: #eef4ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-caveat), cursive;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #f8fbff 0%, #eaf2ff 50%, #dceaff 100%);
+}
+
+.navy-gradient {
+  background: linear-gradient(135deg, #06214d 0%, #0a3478 55%, #0c47a1 100%);
+}
+
+.card-shadow {
+  box-shadow: 0 10px 30px rgba(11, 53, 120, 0.06);
+}
+
+@keyframes pc-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: pc-marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

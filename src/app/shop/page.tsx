@@ -1,0 +1,501 @@
+"use client";
+
+import React, { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import {
+  Menu,
+  ChevronRight,
+  Laptop,
+  Monitor,
+  Cpu,
+  HardDrive,
+  Mouse,
+  Wifi,
+  Printer,
+  Disc,
+  Package,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  RotateCcw,
+  CreditCard,
+  Search,
+  LayoutGrid,
+  List,
+  Star,
+  ShoppingCart,
+  Heart,
+  Plus,
+  Minus,
+  Trash2,
+  Award,
+  ArrowRight,
+} from "lucide-react";
+import { PRODUCTS, SHOP_CATEGORIES } from "@/data/mockData";
+import { useStore } from "@/context/StoreContext";
+
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "All Products": LayoutGrid,
+  "Laptops & Notebooks": Laptop,
+  "Desktops & All-in-Ones": Monitor,
+  Components: Cpu,
+  "Storage Devices": HardDrive,
+  "Monitors & Displays": Monitor,
+  Accessories: Mouse,
+  Networking: Wifi,
+  "Printers & Scanners": Printer,
+  Software: Disc,
+  Others: Package,
+};
+
+function ShopContent() {
+  const searchParams = useSearchParams();
+  const initialCat = searchParams.get("category") || "All Products";
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCat);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc">("popularity");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+  const {
+    cart,
+    cartSubtotal,
+    addToCart,
+    updateQty,
+    removeFromCart,
+    wishlist,
+    toggleWishlist,
+  } = useStore();
+
+  useEffect(() => {
+    const paramCat = searchParams.get("category");
+    if (paramCat) setSelectedCategory(paramCat);
+  }, [searchParams]);
+
+  const filteredProducts = useMemo(() => {
+    let list = [...PRODUCTS];
+    if (selectedCategory !== "All Products") {
+      list = list.filter((p) => p.category === selectedCategory);
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.specs.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+      );
+    }
+    if (sortBy === "price-asc") {
+      list.sort((a, b) => a.price - b.price);
+    } else if (sortBy === "price-desc") {
+      list.sort((a, b) => b.price - a.price);
+    }
+    return list;
+  }, [selectedCategory, searchQuery, sortBy]);
+
+  return (
+    <div className="bg-[#f4f7fc] py-6 sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Sidebar: Shop Categories + Deal Promo */}
+          <aside className="lg:col-span-3 space-y-5">
+            <div className="bg-white rounded-2xl border border-[#dce6f7] card-shadow overflow-hidden">
+              <div className="bg-[#072452] text-white px-4 py-3.5 flex items-center gap-2.5 font-bold text-sm">
+                <Menu className="w-4 h-4 text-blue-300" />
+                <span>Shop Categories</span>
+              </div>
+              <ul className="divide-y divide-[#eef3fb]">
+                {SHOP_CATEGORIES.map((category) => {
+                  const Icon = CATEGORY_ICONS[category] || Package;
+                  const active = selectedCategory === category;
+                  return (
+                    <li key={category}>
+                      <button
+                        onClick={() => setSelectedCategory(category)}
+                        className={`w-full px-4 py-2.5 flex items-center justify-between text-left text-[13px] font-semibold transition cursor-pointer ${
+                          active
+                            ? "bg-[#eef4ff] text-[#0b63e5]"
+                            : "text-[#1d2d4a] hover:bg-[#f8fbff]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Icon className="w-4 h-4 text-[#0b63e5]" />
+                          <span>{category}</span>
+                        </span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Promo Banner */}
+            <div className="navy-gradient rounded-2xl p-5 text-white card-shadow overflow-hidden relative">
+              <div className="space-y-2 relative z-10">
+                <h3 className="text-xl font-extrabold leading-snug">
+                  Get the Best{" "}
+                  <span className="text-amber-300">Deals Today!</span>
+                </h3>
+                <p className="text-xs text-blue-100">
+                  Save More on Top Brands
+                </p>
+                <button
+                  onClick={() => {
+                    setSelectedCategory("All Products");
+                    setSortBy("price-asc");
+                  }}
+                  className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#072452] text-xs font-extrabold transition cursor-pointer"
+                >
+                  <span>Shop Deals</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="mt-4 rounded-xl overflow-hidden bg-white/10 p-2">
+                <img
+                  src="/images/product-laptop-silver.jpg"
+                  alt="Featured laptop deal"
+                  className="w-full h-28 object-contain rounded-lg bg-white"
+                />
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Shop Column */}
+          <div className="lg:col-span-9 space-y-6">
+            {/* Hero Banner */}
+            <div className="hero-gradient rounded-2xl border border-[#d6e4fb] p-6 sm:p-7 card-shadow relative overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div className="md:col-span-6 space-y-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/90 border border-[#d6e4fb] text-[11px] font-bold text-[#0b63e5]">
+                    Premium Quality &bull; Best Prices
+                  </span>
+                  <h1 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold text-[#0f1e3a] leading-tight">
+                    Shop Smarter.{" "}
+                    <span className="text-[#0b63e5] block">Work Better.</span>
+                  </h1>
+                  <p className="text-xs sm:text-sm font-medium text-[#3b4f70]">
+                    Top Brands | Genuine Products | Expert Support
+                  </p>
+                  <a
+                    href="#products-catalog"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs sm:text-sm font-bold shadow-sm transition"
+                  >
+                    <span>Shop Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+
+                <div className="md:col-span-6 relative">
+                  <img
+                    src="/images/hero-devices.jpg"
+                    alt="Laptops and desktops in shop"
+                    className="w-full h-48 sm:h-52 object-cover rounded-2xl border border-white shadow-md"
+                  />
+                  <div className="absolute -top-2 -right-2 bg-[#0b63e5] text-white w-20 h-20 rounded-full shadow-lg border-4 border-white flex flex-col items-center justify-center text-center leading-tight">
+                    <Award className="w-4 h-4 text-amber-300 mb-0.5" />
+                    <span className="text-[11px] font-extrabold">1 Year</span>
+                    <span className="text-[9px] font-semibold">Warranty</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 5-Item Benefit Strip */}
+            <div className="bg-white rounded-2xl border border-[#dce6f7] p-4 grid grid-cols-2 sm:grid-cols-5 gap-3 card-shadow">
+              {[
+                { Icon: Truck, title: "Fast Delivery", sub: "Across India" },
+                { Icon: ShieldCheck, title: "Genuine Products", sub: "Trusted Brands" },
+                { Icon: Headphones, title: "Expert Support", sub: "Always Here" },
+                { Icon: RotateCcw, title: "Easy Returns", sub: "Hassle Free" },
+                { Icon: CreditCard, title: "Secure Payments", sub: "Multiple Options" },
+              ].map(({ Icon, title, sub }) => (
+                <div key={title} className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#eef4ff] text-[#0b63e5] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="leading-tight">
+                    <div className="text-xs font-bold text-[#0f1e3a]">{title}</div>
+                    <div className="text-[10px] text-[#4b5e7c]">{sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Products + Sticky Cart Grid */}
+            <div id="products-catalog" className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              {/* Products Grid Section */}
+              <div className="xl:col-span-9 space-y-4">
+                <div className="bg-white rounded-2xl border border-[#dce6f7] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 card-shadow">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1 h-5 rounded-full bg-[#0b63e5]" />
+                    <h2 className="text-lg font-extrabold text-[#0f1e3a]">
+                      {selectedCategory === "All Products" ? "Our Products" : selectedCategory}
+                    </h2>
+                    <span className="text-xs font-semibold text-[#4b5e7c]">
+                      ({filteredProducts.length})
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search products..."
+                        className="pl-8 pr-3 py-1.5 rounded-lg border border-[#d6e2f5] text-xs outline-none focus:border-[#0b63e5] w-44"
+                      />
+                    </div>
+                    <select
+                      value={sortBy}
+                      onChange={(e) =>
+                        setSortBy(e.target.value as "popularity" | "price-asc" | "price-desc")
+                      }
+                      aria-label="Sort products"
+                      className="px-2.5 py-1.5 rounded-lg border border-[#d6e2f5] text-xs font-semibold text-[#1d2d4a] bg-white outline-none"
+                    >
+                      <option value="popularity">Sort by: Popularity</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                    </select>
+                    <div className="flex rounded-lg border border-[#d6e2f5] overflow-hidden">
+                      <button
+                        onClick={() => setViewMode("grid")}
+                        aria-label="Grid view"
+                        className={`p-1.5 cursor-pointer ${
+                          viewMode === "grid"
+                            ? "bg-[#072452] text-white"
+                            : "bg-white text-slate-500"
+                        }`}
+                      >
+                        <LayoutGrid className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => setViewMode("list")}
+                        aria-label="List view"
+                        className={`p-1.5 cursor-pointer ${
+                          viewMode === "list"
+                            ? "bg-[#072452] text-white"
+                            : "bg-white text-slate-500"
+                        }`}
+                      >
+                        <List className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {filteredProducts.length === 0 ? (
+                  <div className="bg-white rounded-2xl border border-[#dce6f7] p-10 text-center space-y-3">
+                    <p className="font-bold text-[#0f1e3a]">
+                      No products matched this category or search.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setSelectedCategory("All Products");
+                        setSearchQuery("");
+                      }}
+                      className="px-5 py-2 rounded-full bg-[#0b63e5] text-white text-xs font-bold cursor-pointer"
+                    >
+                      Show All Products
+                    </button>
+                  </div>
+                ) : (
+                  <div
+                    className={
+                      viewMode === "grid"
+                        ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                        : "space-y-4"
+                    }
+                  >
+                    {filteredProducts.map((product) => {
+                      const isWishlisted = wishlist.includes(product.id);
+                      return (
+                        <div
+                          key={product.id}
+                          className={`bg-white rounded-2xl border border-[#dce6f7] p-4 card-shadow hover:border-[#0b63e5] transition flex ${
+                            viewMode === "list" ? "flex-col sm:flex-row gap-4 items-center" : "flex-col"
+                          }`}
+                        >
+                          <div className={viewMode === "list" ? "w-44 shrink-0" : "w-full"}>
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">
+                                In Stock
+                              </span>
+                            </div>
+                            <div className="h-36 flex items-center justify-center bg-white rounded-xl overflow-hidden">
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="h-32 w-auto object-contain"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex-1 flex flex-col w-full">
+                            <h3 className="font-bold text-sm text-[#0f1e3a] line-clamp-2 mt-2">
+                              {product.name}
+                            </h3>
+                            <p className="text-[11px] text-[#4b5e7c] mt-1 line-clamp-1">
+                              {product.specs}
+                            </p>
+                            <div className="flex items-center gap-1 text-xs mt-1.5 mb-2">
+                              <div className="flex text-amber-400">
+                                {Array.from({ length: 5 }).map((_, i) => (
+                                  <Star
+                                    key={i}
+                                    className={`w-3 h-3 ${
+                                      i < Math.round(product.rating)
+                                        ? "fill-amber-400 text-amber-400"
+                                        : "text-slate-300"
+                                    }`}
+                                  />
+                                ))}
+                              </div>
+                              <span className="font-bold text-[#0f1e3a] text-[11px]">
+                                {product.rating}
+                              </span>
+                              <span className="text-[11px] text-[#4b5e7c]">
+                                ({product.reviews} reviews)
+                              </span>
+                            </div>
+
+                            <div className="flex items-center flex-wrap gap-2 mb-3 mt-auto">
+                              <span className="text-base font-extrabold text-[#0f1e3a]">
+                                ₹{product.price.toLocaleString("en-IN")}
+                              </span>
+                              <span className="text-xs text-slate-400 line-through">
+                                ₹{product.originalPrice.toLocaleString("en-IN")}
+                              </span>
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500 text-white">
+                                {product.discountPercent}% OFF
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={() => addToCart(product)}
+                                className="flex-1 py-2 rounded-xl bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                              >
+                                <ShoppingCart className="w-3.5 h-3.5" />
+                                <span>Add to Cart</span>
+                              </button>
+                              <button
+                                onClick={() => toggleWishlist(product.id)}
+                                aria-label="Toggle wishlist"
+                                className={`p-2 rounded-xl border transition cursor-pointer ${
+                                  isWishlisted
+                                    ? "bg-red-50 border-red-200 text-red-500"
+                                    : "border-[#d6e2f5] text-[#0b63e5] hover:bg-[#eef4ff]"
+                                }`}
+                              >
+                                <Heart
+                                  className={`w-4 h-4 ${isWishlisted ? "fill-red-500" : ""}`}
+                                />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Sticky Your Cart Sidebar */}
+              <aside className="xl:col-span-3 bg-white rounded-2xl border border-[#dce6f7] p-4 card-shadow sticky top-28">
+                <h2 className="text-base font-extrabold text-[#0f1e3a] pb-3 border-b border-[#e5edf9]">
+                  Your Cart
+                </h2>
+
+                {cart.length === 0 ? (
+                  <p className="text-xs text-[#4b5e7c] py-6 text-center">
+                    No items in cart yet.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#eef3fb] max-h-80 overflow-y-auto">
+                    {cart.map(({ product, quantity }) => (
+                      <div key={product.id} className="py-3 flex gap-2.5 items-start">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-11 h-11 object-contain rounded-lg border border-slate-100 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-bold text-[#0f1e3a] line-clamp-2">
+                            {product.name}
+                          </div>
+                          <div className="text-xs font-extrabold text-[#0b63e5] mt-0.5">
+                            ₹{product.price.toLocaleString("en-IN")}
+                          </div>
+                          <div className="flex items-center justify-between mt-2">
+                            <div className="inline-flex items-center border border-[#d6e2f5] rounded-lg">
+                              <button
+                                onClick={() => updateQty(product.id, -1)}
+                                className="px-1.5 py-0.5 text-slate-600 hover:text-[#0b63e5] cursor-pointer"
+                                aria-label="Decrease quantity"
+                              >
+                                <Minus className="w-3 h-3" />
+                              </button>
+                              <span className="px-2 text-xs font-bold">{quantity}</span>
+                              <button
+                                onClick={() => updateQty(product.id, 1)}
+                                className="px-1.5 py-0.5 text-slate-600 hover:text-[#0b63e5] cursor-pointer"
+                                aria-label="Increase quantity"
+                              >
+                                <Plus className="w-3 h-3" />
+                              </button>
+                            </div>
+                            <button
+                              onClick={() => removeFromCart(product.id)}
+                              className="text-slate-400 hover:text-red-500 cursor-pointer"
+                              aria-label="Remove item"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="pt-3 border-t border-[#e5edf9] space-y-2.5 mt-2">
+                  <div className="flex items-center justify-between text-sm font-extrabold text-[#0f1e3a]">
+                    <span>Subtotal</span>
+                    <span>₹{cartSubtotal.toLocaleString("en-IN")}</span>
+                  </div>
+                  <Link
+                    href="/cart"
+                    className="w-full py-2.5 rounded-xl bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs font-bold flex items-center justify-center gap-1 transition"
+                  >
+                    <span>View Cart</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/cart"
+                    className="w-full py-2.5 rounded-xl border border-[#c7daf8] hover:bg-[#eef4ff] text-[#0f1e3a] text-xs font-bold flex items-center justify-center gap-1 transition"
+                  >
+                    <span>Checkout</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center text-sm">Loading Shop...</div>}>
+      <ShopContent />
+    </Suspense>
+  );
+}
