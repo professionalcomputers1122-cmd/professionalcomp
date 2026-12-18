@@ -5,15 +5,6 @@ import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
-  Truck,
-  HardDrive,
-  Database,
-  ShieldCheck,
-  Laptop,
-  LayoutGrid,
-  Wrench,
-  Cpu,
-  Package,
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -22,21 +13,8 @@ import {
   HERO_SLIDES,
   DUAL_SERVICE_BANNERS,
   SQUARE_SERVICE_BANNERS,
-  SERVICE_CATEGORY_TILES,
   FEATURED_SERVICES,
 } from "@/data/homeBannersData";
-
-const SERVICE_ICON_MAP = {
-  truck: Truck,
-  storage: HardDrive,
-  database: Database,
-  shield: ShieldCheck,
-  laptop: Laptop,
-  grid: LayoutGrid,
-  wrench: Wrench,
-  cpu: Cpu,
-  package: Package,
-};
 
 export default function HomeBanners() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -257,36 +235,6 @@ export default function HomeBanners() {
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* 6. Our Services Clean Icon Grid */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
-        <div className="text-center mb-6">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a] uppercase tracking-wide">
-            Explore Services By Category
-          </h2>
-          <div className="w-14 h-0.5 bg-[#0b63e5] mx-auto mt-2" />
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          {SERVICE_CATEGORY_TILES.map((tile) => {
-            const Icon = SERVICE_ICON_MAP[tile.iconKey];
-            return (
-              <Link
-                key={tile.label}
-                href={tile.href}
-                className="group bg-white rounded-xl border border-slate-200 p-4 hover:border-[#0b63e5] hover:shadow-sm transition flex flex-col items-center text-center"
-              >
-                <div className="w-12 h-12 rounded-xl bg-slate-50 group-hover:bg-[#eef4ff] text-[#1e293b] group-hover:text-[#0b63e5] flex items-center justify-center mb-2.5 transition">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-bold text-[#0f1e3a] leading-tight">
-                  {tile.label}
-                </span>
-              </Link>
-            );
-          })}
         </div>
       </section>
 

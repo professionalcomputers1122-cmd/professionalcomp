@@ -6,17 +6,8 @@ import {
   ShieldCheck,
   Truck,
   Headphones,
-  Lock,
-  Settings,
-  Laptop,
-  Handshake,
-  ArrowRight,
-  Wrench,
-  Cpu,
-  FileText,
   Award,
   Clock,
-  ShoppingCart,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/mockData";
 import { GoogleLogo, GoogleStars } from "@/components/GoogleRatingBadge";
@@ -24,58 +15,6 @@ import HomeBanners from "@/components/HomeBanners";
 import HomeShopSection from "@/components/HomeShopSection";
 
 export default function HomePage() {
-  const homeServices = [
-    {
-      title: "Book Door Step",
-      desc: "Certified technician support at your doorstep",
-      cta: "Book Now",
-      href: "/book-doorstep",
-      icon: Truck,
-    },
-    {
-      title: "IT Services",
-      desc: "Data recovery, backup & Microsoft 365 care",
-      cta: "View Services",
-      href: "/services",
-      icon: Wrench,
-    },
-    {
-      title: "AMC",
-      desc: "Annual Maintenance for worry-free IT",
-      cta: "View Plans",
-      href: "/amc",
-      icon: ShieldCheck,
-    },
-    {
-      title: "Rental",
-      desc: "Rent laptops & desktops for your needs",
-      cta: "Book Rental",
-      href: "/rental",
-      icon: Laptop,
-    },
-    {
-      title: "System Upgrades",
-      desc: "GPU, RAM, SSD & software upgrades",
-      cta: "Explore Now",
-      href: "/shop?category=Components",
-      icon: Cpu,
-    },
-    {
-      title: "Shop",
-      desc: "Genuine laptops, desktops & upgrades",
-      cta: "Visit Shop",
-      href: "/shop",
-      icon: ShoppingCart,
-    },
-    {
-      title: "Blog",
-      desc: "Tech tips, updates & expert advice",
-      cta: "Read Blog",
-      href: "/blog",
-      icon: FileText,
-    },
-  ];
-
   return (
     <div className="bg-[#f5f7fa]">
       {/* Exact Banner Layout — Updated to Showcase Services */}
@@ -83,77 +22,6 @@ export default function HomePage() {
 
       {/* Featured Shop Products & Genuine Spares on Home Page */}
       <HomeShopSection />
-
-      {/* 6-Item Feature Strip */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[
-            { Icon: Truck, label: "Fast Door-Step Service" },
-            { Icon: Headphones, label: "Expert Support 24/7" },
-            { Icon: Lock, label: "Data Security Guaranteed" },
-            { Icon: Settings, label: "Flexible AMC Plans" },
-            { Icon: Laptop, label: "Laptop & Desktop Rental" },
-            { Icon: Handshake, label: "Trusted by Businesses" },
-          ].map(({ Icon, label }) => (
-            <div
-              key={label}
-              className="flex items-center gap-3 px-2 py-1 lg:border-r last:border-r-0 border-[#e7eef9]"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#eef4ff] flex items-center justify-center text-[#0b63e5] shrink-0">
-                <Icon className="w-5 h-5" />
-              </div>
-              <span className="text-xs sm:text-[13px] font-bold text-[#15284b] leading-snug">
-                {label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Our Services 7-Card Showcase */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 py-10">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-4">
-            <span className="hidden sm:block h-px w-24 bg-[#c9d9f3]" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f1e3a]">
-              Our <span className="text-[#0b63e5]">Services</span>
-            </h2>
-            <span className="hidden sm:block h-px w-24 bg-[#c9d9f3]" />
-          </div>
-          <p className="text-sm text-[#4b5e7c] mt-1.5">
-            Complete IT solutions under one roof
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-          {homeServices.map((item) => {
-            const IconComp = item.icon;
-            return (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="bg-white rounded-2xl border border-[#dce6f7] p-4 card-shadow hover:border-[#0b63e5] hover:-translate-y-1 transition flex flex-col items-center text-center group"
-              >
-                <div className="h-20 w-full flex items-center justify-center mb-3">
-                  <div className="w-14 h-14 rounded-2xl bg-[#eef4ff] group-hover:bg-[#0b63e5] text-[#0b63e5] group-hover:text-white flex items-center justify-center transition">
-                    <IconComp className="w-7 h-7" />
-                  </div>
-                </div>
-                <h3 className="font-bold text-base text-[#0f1e3a] mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[#4b5e7c] leading-relaxed mb-4 flex-1">
-                  {item.desc}
-                </p>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0b63e5] group-hover:gap-2 transition-all">
-                  <span>{item.cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
 
       {/* Why Choose Us — 4-Pillar Trust Row */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-12">
