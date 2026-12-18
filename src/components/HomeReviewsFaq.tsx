@@ -1,30 +1,62 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, ExternalLink, MapPin, ShieldCheck } from "lucide-react";
+import { ChevronDown, ExternalLink, MapPin, ShieldCheck, Quote } from "lucide-react";
 import { GoogleLogo, GoogleStars } from "@/components/GoogleRatingBadge";
 
-const PROFILE_FEEDBACK_HIGHLIGHTS = [
+const GOOGLE_MAPS_REVIEWS_URL =
+  "https://www.google.com/maps/place/Professional+Computers/@13.14412,79.8945071,17z/data=!4m8!3m7!1s0x3a52912b37070f8d:0x2e9b2df7e95ce6f!8m2!3d13.14412!4d79.8945071!9m1!1b1!16s%2Fg%2F11wjpzl7b2";
+
+const GOOGLE_BUSINESS_REVIEWS = [
   {
-    id: "rev-1",
-    topic: "Prompt Troubleshooting & Service",
-    category: "Google Profile Highlight",
-    summary:
-      "Praised by local customers for fast response times, clear diagnostics, and reliable laptop and desktop repair solutions.",
+    id: "balasubramani-v",
+    author: "BALASUBRAMANI V",
+    initials: "BV",
+    meta: "2 reviews • 1 photo",
+    date: "a month ago",
+    stars: 5,
+    quote:
+      "I had a hard drive failure issue with my laptop and contacted Professional Computers for support. The owner, Mr. Ebenezer, was very friendly, professional, and customer-focused. He personally understood my concern, and the team quickly diagnosed the issue and replaced the hard drive on the same day. The best part was that my laptop was ready to use on the very same day!",
   },
   {
-    id: "rev-2",
-    topic: "Hardware, Upgrades & Data Recovery",
-    category: "Google Profile Highlight",
-    summary:
-      "Trusted for SSD/RAM upgrades, motherboard troubleshooting, OEM replacement parts, and confidential HDD/SSD data recovery.",
+    id: "hasini-sharmila",
+    author: "Hasini Sharmila",
+    initials: "HS",
+    meta: "Local Guide • 28 reviews • 2 photos",
+    date: "3 weeks ago",
+    stars: 5,
+    quote:
+      "I am very satisfied with the service. They listened calmly, waited patiently to understand everything, and fixed my issue completely—all at a fair and reasonable price. Thank you!",
   },
   {
-    id: "rev-3",
-    topic: "Friendly Support & Business AMC",
-    category: "Google Profile Highlight",
-    summary:
-      "Recognized across Jaya Nagar, Tiruvallur for friendly customer care, upfront pricing, and dependable office AMC & rental support.",
+    id: "keshav",
+    author: "Keshav",
+    initials: "KE",
+    meta: "1 review",
+    date: "3 months ago",
+    stars: 5,
+    quote:
+      "Excellent service! I purchased my complete PC set over a call without visiting the shop, and they fulfilled all my work requirements perfectly. They themselves came and installed it at my site properly. Very professional, trustworthy and hassle-free service. Highly recommended!",
+  },
+  {
+    id: "ajay-prasad",
+    author: "AJAY PRASAD K J",
+    initials: "AP",
+    meta: "7 reviews",
+    date: "2 months ago",
+    stars: 5,
+    quote:
+      "They provided on-site service for one of our office system which was having problem, they helped to resolve it by providing required hardware support, os installation, driver installation and softwares installation as promised.",
+  },
+  {
+    id: "masappan-murugan",
+    author: "Masappan Murugan",
+    initials: "MM",
+    meta: "6 reviews • 3 photos",
+    date: "a month ago",
+    stars: 5,
+    quote:
+      "Good service and excellent assistance for system and laptop services. Quick response and professional support. Highly satisfied.",
   },
 ];
 
@@ -44,6 +76,11 @@ const HOME_FAQS = [
 ];
 
 export function GoogleProfileReviewsSection() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleReviews = showAll
+    ? GOOGLE_BUSINESS_REVIEWS
+    : GOOGLE_BUSINESS_REVIEWS.slice(0, 3);
+
   return (
     <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-12">
       <div className="bg-white rounded-2xl border border-[#dce6f7] p-6 sm:p-8 card-shadow">
@@ -51,59 +88,92 @@ export function GoogleProfileReviewsSection() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef4ff] text-[#0b63e5] text-[11px] font-bold uppercase tracking-wider mb-2">
               <MapPin className="w-3.5 h-3.5" />
-              <span>Jaya Nagar, Tiruvallur • Google Profile</span>
+              <span>Jaya Nagar, Tiruvallur • Google Business Profile</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a]">
-              Customer Reviews &amp; Ratings
+              Customer Reviews from Google
             </h2>
             <p className="text-xs sm:text-sm text-[#4b5e7c] mt-1">
-              Professional Computers — Jaya Nagar, Tiruvallur
+              Original verified feedback for Professional Computers, Jaya Nagar, Tiruvallur
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs font-bold text-[#0f1e3a]">
               <GoogleLogo className="w-4 h-4 shrink-0" />
-              <span>5/5</span>
+              <span>5.0</span>
               <GoogleStars count={5} />
-              <span className="text-[#4b5e7c] font-semibold">Google Reviews</span>
+              <span className="text-[#4b5e7c] font-semibold">38 Google Reviews</span>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Professional+Computers+Jaya+Nagar+Tiruvallur"
+              href={GOOGLE_MAPS_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#09152b] hover:bg-[#0b63e5] text-white text-xs font-bold transition whitespace-nowrap"
             >
-              <span>View on Google</span>
+              <span>Read All 38 on Google</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {PROFILE_FEEDBACK_HIGHLIGHTS.map((item) => (
+          {visibleReviews.map((review) => (
             <div
-              key={item.id}
-              className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 flex flex-col justify-between gap-3"
+              key={review.id}
+              className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 flex flex-col justify-between gap-4"
             >
-              <div className="flex items-center justify-between gap-2">
-                <GoogleStars count={5} />
-                <GoogleLogo className="w-4 h-4 shrink-0" />
-              </div>
               <div>
-                <h3 className="font-extrabold text-sm text-[#0f1e3a] mb-1">
-                  {item.topic}
-                </h3>
-                <p className="text-xs text-[#4b5e7c] leading-relaxed">
-                  {item.summary}
-                </p>
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-full bg-[#09152b] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                      {review.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-extrabold text-xs sm:text-sm text-[#0f1e3a] truncate">
+                        {review.author}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 truncate">
+                        {review.meta}
+                      </p>
+                    </div>
+                  </div>
+                  <GoogleLogo className="w-4 h-4 shrink-0 mt-0.5" />
+                </div>
+
+                <div className="flex items-center gap-2 mb-2.5">
+                  <GoogleStars count={review.stars} />
+                  <span className="text-[11px] font-medium text-slate-500">
+                    {review.date}
+                  </span>
+                </div>
+
+                <div className="relative">
+                  <Quote className="w-3.5 h-3.5 text-[#0b63e5]/35 mb-1" />
+                  <p className="text-xs text-[#334155] leading-relaxed">
+                    {review.quote}
+                  </p>
+                </div>
               </div>
-              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                <span>{item.category}</span>
+
+              <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                <span>Google Review</span>
                 <span>Jaya Nagar, Tiruvallur</span>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-5 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="px-4 py-2 rounded-lg border border-slate-200 bg-[#f8fafc] hover:border-[#0b63e5] hover:text-[#0b63e5] text-xs font-bold text-[#0f1e3a] transition cursor-pointer"
+          >
+            {showAll
+              ? "Show Fewer Reviews"
+              : `Show More Google Reviews (${GOOGLE_BUSINESS_REVIEWS.length})`}
+          </button>
         </div>
       </div>
     </section>
