@@ -133,6 +133,25 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: "/images/product-desktop-bundle.jpg",
     offerNote: "100% Confidential • Enterprise Standards",
   },
+  {
+    id: "gaming-upgrade-software",
+    tag: "SYSTEM UPGRADES & SOFTWARE",
+    eyebrow: "Gaming Upgrades • Antivirus • Genuine OS",
+    title: "Gaming System Upgrades",
+    highlight: "& Genuine Software Shop.",
+    subtitle:
+      "Boost performance with custom RTX GPU, DDR5 RAM & NVMe SSD upgrades — plus genuine Bitdefender Antivirus, MS Office & Windows 10 licenses.",
+    highlights: [
+      "Bitdefender Antivirus, MS Office & Windows 10 Pro",
+      "Custom gaming PC builds, cooling & SSD upgrades",
+    ],
+    ctaLabel: "Shop Software & Upgrades",
+    ctaHref: "/shop?category=Software",
+    secondaryLabel: "Gaming Upgrades",
+    secondaryHref: "/shop?category=Components",
+    image: "/images/banner-custom-pc.jpg",
+    offerNote: "100% Genuine Digital & Hardware Warranty",
+  },
 ];
 
 export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [

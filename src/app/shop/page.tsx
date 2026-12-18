@@ -31,6 +31,8 @@ import {
   Trash2,
   Award,
   ArrowRight,
+  Cpu as CpuIcon,
+  Lock,
 } from "lucide-react";
 import { PRODUCTS, SHOP_CATEGORIES } from "@/data/mockData";
 import { useStore } from "@/context/StoreContext";
@@ -164,39 +166,91 @@ function ShopContent() {
 
           {/* Main Shop Column */}
           <div className="lg:col-span-9 space-y-6">
-            {/* Hero Banner */}
-            <div className="hero-gradient rounded-2xl border border-[#d6e4fb] p-6 sm:p-7 card-shadow relative overflow-hidden">
+            {/* Corporate Gaming Upgrade & Genuine Software Hero Banner */}
+            <div className="corporate-dark-grid rounded-2xl border border-slate-800 p-6 sm:p-7 shadow-xl relative overflow-hidden text-white">
+              <div className="absolute top-0 inset-x-0 h-1 bg-[#0b63e5]" />
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 space-y-3">
-                  <span className="inline-block px-3 py-1 rounded-full bg-white/90 border border-[#d6e4fb] text-[11px] font-bold text-[#0b63e5]">
-                    Premium Quality &bull; Best Prices
+                <div className="md:col-span-6 space-y-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#0b63e5] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white">
+                    <CpuIcon className="w-3.5 h-3.5" />
+                    <span>Gaming System Upgrades &bull; Genuine Software</span>
                   </span>
-                  <h1 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold text-[#0f1e3a] leading-tight">
-                    Shop Smarter.{" "}
-                    <span className="text-[#0b63e5] block">Work Better.</span>
+                  <h1 className="text-2xl sm:text-3xl xl:text-[34px] font-extrabold leading-[1.12] tracking-tight">
+                    Gaming System Upgrades{" "}
+                    <span className="text-blue-400 block">
+                      &amp; Genuine Software.
+                    </span>
                   </h1>
-                  <p className="text-xs sm:text-sm font-medium text-[#3b4f70]">
-                    Top Brands | Genuine Products | Expert Support
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Upgrade your PC with RTX GPUs, DDR5 RAM &amp; NVMe SSDs — plus genuine{" "}
+                    <strong className="text-white">Bitdefender Antivirus</strong>,{" "}
+                    <strong className="text-white">MS Office</strong> &amp;{" "}
+                    <strong className="text-white">Windows 10</strong> licenses.
                   </p>
-                  <a
-                    href="#products-catalog"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0b63e5] hover:bg-[#094ec0] text-white text-xs sm:text-sm font-bold shadow-sm transition"
-                  >
-                    <span>Shop Now</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
+
+                  {/* Interactive Quick Filter Badges */}
+                  <div className="flex flex-wrap gap-2 pt-0.5">
+                    {[
+                      { label: "Gaming Upgrades", cat: "Components" },
+                      { label: "Bitdefender Antivirus", cat: "Software" },
+                      { label: "MS Office", cat: "Software" },
+                      { label: "Windows 10 Pro", cat: "Software" },
+                    ].map((pill) => (
+                      <button
+                        key={pill.label}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(pill.cat);
+                          document
+                            .getElementById("products-catalog")
+                            ?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-[#0b63e5] border border-white/15 text-[11px] font-semibold text-slate-100 transition cursor-pointer"
+                      >
+                        <Lock className="w-3 h-3 text-blue-300" />
+                        <span>{pill.label}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory("Software");
+                        document
+                          .getElementById("products-catalog")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b63e5] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+                    >
+                      <span>Shop Software &amp; Antivirus</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory("Components");
+                        document
+                          .getElementById("products-catalog")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                      <span>Gaming Upgrades</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="md:col-span-6 relative">
                   <img
-                    src="/images/hero-devices.jpg"
-                    alt="Laptops and desktops in shop"
-                    className="w-full h-48 sm:h-52 object-cover rounded-2xl border border-white shadow-md"
+                    src="/images/banner-custom-pc.jpg"
+                    alt="Custom Gaming System Upgrade and Genuine Software Shop"
+                    className="w-full h-52 sm:h-60 object-cover rounded-xl border border-white/15 shadow-2xl"
                   />
-                  <div className="absolute -top-2 -right-2 bg-[#0b63e5] text-white w-20 h-20 rounded-full shadow-lg border-4 border-white flex flex-col items-center justify-center text-center leading-tight">
-                    <Award className="w-4 h-4 text-amber-300 mb-0.5" />
-                    <span className="text-[11px] font-extrabold">1 Year</span>
-                    <span className="text-[9px] font-semibold">Warranty</span>
+                  <div className="absolute -bottom-2 -right-2 bg-[#09152b] text-white px-3.5 py-2 rounded-xl shadow-lg border border-blue-400/40 flex items-center gap-2 text-xs font-bold">
+                    <Award className="w-4 h-4 text-blue-400 shrink-0" />
+                    <span>100% Genuine Licenses</span>
                   </div>
                 </div>
               </div>
