@@ -31,11 +31,27 @@ body {
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, #f8fbff 0%, #eaf2ff 50%, #dceaff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 55%, #eaf0f8 100%);
 }
 
 .navy-gradient {
-  background: linear-gradient(135deg, #06214d 0%, #0a3478 55%, #0c47a1 100%);
+  background: linear-gradient(135deg, #09152b 0%, #0f2244 100%);
+}
+
+.corporate-dark-grid {
+  background-color: #0b1528;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.corporate-light-grid {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(15, 30, 58, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 30, 58, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .card-shadow {

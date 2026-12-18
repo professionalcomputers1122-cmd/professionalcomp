@@ -1,7 +1,6 @@
 export interface HeroSlide {
   id: string;
   tag: string;
-  tagAccent: "red" | "amber" | "emerald" | "blue";
   eyebrow: string;
   title: string;
   highlight: string;
@@ -12,7 +11,6 @@ export interface HeroSlide {
   secondaryLabel: string;
   secondaryHref: string;
   image: string;
-  bgGradient: string;
   offerNote: string;
 }
 
@@ -25,8 +23,6 @@ export interface DualOfferBanner {
   ctaLabel: string;
   href: string;
   image: string;
-  gradient: string;
-  badgeBg: string;
 }
 
 export interface SquareServiceBanner {
@@ -37,7 +33,6 @@ export interface SquareServiceBanner {
   ctaLabel: string;
   href: string;
   image: string;
-  gradient: string;
 }
 
 export interface FeaturedServiceCard {
@@ -64,86 +59,78 @@ export const TICKER_ITEMS = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "doorstep-express",
-    tag: "30–40 MINS ETA • DOORSTEP",
-    tagAccent: "emerald",
-    eyebrow: "Professional Computers • Doorstep IT Support",
-    title: "Tech Trouble?",
-    highlight: "Fixed at Your Doorstep.",
+    tag: "DOORSTEP IT SUPPORT",
+    eyebrow: "Professional Computers • Field Engineering",
+    title: "Enterprise-Grade IT Support",
+    highlight: "Delivered to Your Doorstep.",
     subtitle:
       "Certified technicians for laptop & desktop repair, SSD/RAM upgrades, OS optimization, and thermal servicing — tracked live from booking to delivery.",
     highlights: [
       "30–40 mins estimated arrival in serviceable pincodes",
-      "Transparent upfront pricing & service warranty",
+      "Transparent upfront estimates & service warranty",
     ],
     ctaLabel: "Book Doorstep Service",
     ctaHref: "/book-doorstep",
     secondaryLabel: "Track Ticket",
     secondaryHref: "/track-service",
     image: "/images/tech-laptop-repair.jpg",
-    bgGradient: "from-[#061838] via-[#092d69] to-[#0b63e5]",
-    offerNote: "Available Mon – Sat, 9:00 AM – 8:00 PM",
+    offerNote: "Mon – Sat, 9:00 AM – 8:00 PM",
   },
   {
     id: "amc-maintenance",
-    tag: "ZERO-DOWNTIME IT CARE",
-    tagAccent: "amber",
-    eyebrow: "Annual Maintenance Contracts (AMC)",
-    title: "Keep Your Business",
-    highlight: "Always Online.",
+    tag: "ANNUAL MAINTENANCE (AMC)",
+    eyebrow: "Business Continuity & Infrastructure Care",
+    title: "Keep Your Systems",
+    highlight: "Online With Zero Downtime.",
     subtitle:
-      "Preventive health checks, remote & onsite support, and 2-hr to 4-hr priority response for offices and home workstations.",
+      "Scheduled preventive health checks, remote & onsite support, and 2-hr to 4-hr priority SLA response for offices and home workstations.",
     highlights: [
       "Preventive maintenance & annual health reporting",
-      "Flexible Basic, Standard, Premium & Enterprise SLAs",
+      "Basic, Standard, Premium & Enterprise SLA tiers",
     ],
     ctaLabel: "View AMC Plans",
     ctaHref: "/amc",
     secondaryLabel: "All IT Services",
     secondaryHref: "/services",
     image: "/images/tech-desktop-repair.jpg",
-    bgGradient: "from-[#091326] via-[#0f2957] to-[#1a4bb8]",
     offerNote: "Plans Starting ₹2,999 / Year",
   },
   {
     id: "business-rentals",
-    tag: "FLEXIBLE MONTHLY TENURE",
-    tagAccent: "blue",
+    tag: "CORPORATE DEVICE RENTALS",
     eyebrow: "Laptop & Desktop Rental Solutions",
-    title: "Scale Your Team",
+    title: "Deploy Ready Workstations",
     highlight: "From ₹799 / Month.",
     subtitle:
-      "Deploy business-ready Core i5 & Core i7 laptops and complete desktop setups for projects, training events, and offices with maintenance included.",
+      "Equip teams, training batches, and short-term projects with Core i5 & Core i7 laptops and full desktop setups — with maintenance included.",
     highlights: [
-      "Zero heavy upfront cost — pay monthly & upgrade anytime",
-      "Priority technical support & quick swap coverage",
+      "Zero heavy upfront capex — flexible monthly billing",
+      "Priority technical support & hardware swap coverage",
     ],
     ctaLabel: "Explore Rentals",
     ctaHref: "/rental",
     secondaryLabel: "Book Rental",
     secondaryHref: "/rental#rental-plans",
     image: "/images/hero-devices.jpg",
-    bgGradient: "from-[#081b3b] via-[#0b3578] to-[#1e40af]",
     offerNote: "Ideal for Startups, Teams & Events",
   },
   {
     id: "data-recovery-managed",
-    tag: "DATA & CLOUD SOLUTIONS",
-    tagAccent: "red",
+    tag: "DATA & CLOUD SECURITY",
     eyebrow: "Data Recovery • Backup • Microsoft 365",
     title: "Protect & Recover",
     highlight: "Critical Business Data.",
     subtitle:
-      "Clean sector-level recovery from HDD, SSD, RAID & NAS drives, automated backups, and Microsoft 365 email, Teams & SharePoint setup.",
+      "Clean sector-level recovery from HDD, SSD, RAID & NAS drives, automated backups, and Microsoft 365 email, Teams & SharePoint deployment.",
     highlights: [
-      "100% confidential handling for personal & enterprise drives",
+      "Strict confidentiality for personal & corporate drives",
       "Managed IT security, MFA & cloud backup protection",
     ],
     ctaLabel: "Request Data Recovery",
     ctaHref: "/book-doorstep?service=Data%20Recovery",
     secondaryLabel: "Explore IT Services",
     secondaryHref: "/services",
-    image: "/images/doorstep-illustration.jpg",
-    bgGradient: "from-[#072452] via-[#0a3c8f] to-[#0284c7]",
+    image: "/images/product-desktop-bundle.jpg",
     offerNote: "100% Confidential • Enterprise Standards",
   },
 ];
@@ -154,48 +141,40 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
     badge: "01 • DOORSTEP SERVICE",
     title: "Laptop & PC Repair at Your Place",
     subtitle: "Thermal tune-up, OS optimization, screen, battery & SSD upgrades",
-    highlightText: "30–40 Mins ETA • Live Tracking",
+    highlightText: "30–40 Mins ETA • Live Ticket Tracking",
     ctaLabel: "Book Visit",
     href: "/book-doorstep",
-    image: "/images/doorstep-illustration.jpg",
-    gradient: "from-[#0a2c61] via-[#0b63e5] to-[#2563eb]",
-    badgeBg: "bg-emerald-400 text-[#052e16]",
+    image: "/images/tech-laptop-repair.jpg",
   },
   {
     id: "amc-care-banner",
-    badge: "02 • ZERO-DOWNTIME IT",
+    badge: "02 • ANNUAL MAINTENANCE",
     title: "Annual Maintenance (AMC) Plans",
     subtitle: "Preventive checkups, remote + onsite support & 4-hr priority SLA",
-    highlightText: "Plans from ₹2,999 / Year",
+    highlightText: "Plans Starting ₹2,999 / Year",
     ctaLabel: "View AMC Plans",
     href: "/amc",
     image: "/images/tech-desktop-repair.jpg",
-    gradient: "from-[#0c1b3a] via-[#172c5e] to-[#0b4fb5]",
-    badgeBg: "bg-amber-400 text-[#0f172a]",
   },
   {
     id: "data-recovery-banner",
     badge: "03 • DATA PROTECTION",
     title: "Data Recovery & Backup Solutions",
     subtitle: "Recover deleted or formatted files from HDD, SSD, RAID & NAS",
-    highlightText: "Safe & Confidential Lab Care",
+    highlightText: "Confidential Sector-Level Recovery",
     ctaLabel: "Book Recovery",
     href: "/book-doorstep?service=Data%20Recovery",
-    image: "/images/tech-laptop-repair.jpg",
-    gradient: "from-[#071f46] via-[#0b3578] to-[#1252b5]",
-    badgeBg: "bg-cyan-300 text-[#082f49]",
+    image: "/images/product-monitor.jpg",
   },
   {
     id: "rental-solutions-banner",
-    badge: "04 • FLEXIBLE RENTALS",
+    badge: "04 • CORPORATE RENTALS",
     title: "Laptop & Desktop Rental Plans",
     subtitle: "Short & long-term systems for offices, startups & training events",
-    highlightText: "Starting ₹799 / Month",
+    highlightText: "Starting ₹799 / Month • Maintenance Included",
     ctaLabel: "Explore Rentals",
     href: "/rental",
     image: "/images/hero-devices.jpg",
-    gradient: "from-[#062447] via-[#0a4a8f] to-[#0891b2]",
-    badgeBg: "bg-white text-[#072452]",
   },
 ];
 
@@ -208,7 +187,6 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     ctaLabel: "Learn More",
     href: "/book-doorstep?service=Data%20Recovery",
     image: "/images/tech-laptop-repair.jpg",
-    gradient: "from-[#071f46] to-[#0b63e5]",
   },
   {
     id: "sq-svc-2",
@@ -218,7 +196,6 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     ctaLabel: "Get Setup",
     href: "/book-doorstep?service=Microsoft%20365%20Setup",
     image: "/images/product-desktop-bundle.jpg",
-    gradient: "from-[#0a2c61] to-[#1d4ed8]",
   },
   {
     id: "sq-svc-3",
@@ -228,7 +205,6 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     ctaLabel: "Track Now",
     href: "/track-service",
     image: "/images/product-monitor.jpg",
-    gradient: "from-[#091326] to-[#0b4fb5]",
   },
   {
     id: "sq-svc-4",
@@ -238,7 +214,6 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     ctaLabel: "View Services",
     href: "/services",
     image: "/images/tech-desktop-repair.jpg",
-    gradient: "from-[#062447] to-[#0284c7]",
   },
 ];
 
@@ -268,7 +243,7 @@ export const FEATURED_SERVICES: FeaturedServiceCard[] = [
   },
   {
     id: "feat-amc",
-    tag: "POPULAR",
+    tag: "AMC CARE",
     title: "Annual Maintenance (AMC) Plans",
     subtitle: "Preventive care, remote + onsite & 4-hr SLA",
     priceLabel: "Starts At",
@@ -298,7 +273,7 @@ export const FEATURED_SERVICES: FeaturedServiceCard[] = [
     priceLabel: "Support",
     priceValue: "100% Confidential",
     statusBadge: "EXPERT LAB",
-    image: "/images/doorstep-illustration.jpg",
+    image: "/images/product-desktop-bundle.jpg",
     href: "/services",
     ctaLabel: "Explore Services",
   },
