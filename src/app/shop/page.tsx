@@ -31,11 +31,13 @@ import {
   Trash2,
   Award,
   ArrowRight,
+  PlayCircle,
   Cpu as CpuIcon,
   Lock,
 } from "lucide-react";
-import { PRODUCTS, SHOP_CATEGORIES } from "@/data/mockData";
+import { Product, PRODUCTS, SHOP_CATEGORIES } from "@/data/mockData";
 import { useStore } from "@/context/StoreContext";
+import ProductMediaModal from "@/components/ProductMediaModal";
 
 const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "All Products": LayoutGrid,
@@ -58,6 +60,7 @@ function ShopContent() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"popularity" | "price-asc" | "price-desc">("popularity");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
 
   const {
     cart,
@@ -398,13 +401,23 @@ function ShopContent() {
                                 In Stock
                               </span>
                             </div>
-                            <div className="h-36 flex items-center justify-center bg-white rounded-xl overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => setPreviewProduct(product)}
+                              className="h-36 w-full flex items-center justify-center bg-white rounded-xl overflow-hidden relative cursor-pointer"
+                            >
                               <img
                                 src={product.image}
                                 alt={product.name}
                                 className="h-32 w-auto object-contain"
                               />
-                            </div>
+                              {product.video && (
+                                <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-bold">
+                                  <PlayCircle className="w-3 h-3 text-emerald-400" />
+                                  <span>Video &amp; Photos</span>
+                                </span>
+                              )}
+                            </button>
                           </div>
 
                           <div className="flex-1 flex flex-col w-full">
@@ -560,6 +573,12 @@ function ShopContent() {
           </div>
         </div>
       </div>
+
+      <ProductMediaModal
+        product={previewProduct}
+        onClose={() => setPreviewProduct(null)}
+        onAddToCart={addToCart}
+      />
     </div>
   );
 }

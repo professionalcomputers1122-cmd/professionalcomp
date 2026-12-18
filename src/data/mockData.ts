@@ -9,7 +9,10 @@ export interface Product {
   reviews: number;
   inStock: boolean;
   image: string;
+  gallery?: string[];
+  video?: string;
   specs: string;
+  compatibility?: string;
   badge?: string;
 }
 
@@ -288,16 +291,24 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "lenovo-oem-charger-adapter",
-    name: "Lenovo Charger Adapter (OEM)",
+    name: "OEM Lenovo 65W Laptop Charger",
     category: "Components",
-    price: 1499,
-    originalPrice: 2299,
-    discountPercent: 35,
+    price: 680,
+    originalPrice: 1299,
+    discountPercent: 48,
     rating: 4.8,
     reviews: 124,
     inStock: true,
     image: "/images/shop-lenovo-charger.jpg",
-    specs: "Original 65W Lenovo AC Adapter • Surge Protected • Warranty Covered",
+    gallery: [
+      "/images/shop-lenovo-charger.jpg",
+      "/images/shop-lenovo-charger-pin.jpg",
+      "/images/genuine-spares-card.jpg",
+    ],
+    video: "/videos/lenovo-65w-charger.mp4",
+    specs: "20V 3.25A • Pin 4.0×1.7mm • Power Cable Included • 1-Year Warranty",
+    compatibility:
+      "Lenovo IdeaPad 320s, 330, 510s IKB, IP 520, S145, S340, S540, 130-14/15, 330S, 520S, Yoga 510, 520, 530, S740",
     badge: "OEM Charger",
   },
   {

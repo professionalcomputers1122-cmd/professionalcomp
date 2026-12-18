@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Heart, ShoppingCart, Star } from "lucide-react";
-import { PRODUCTS } from "@/data/mockData";
+import { ArrowRight, Heart, PlayCircle, ShoppingCart, Star } from "lucide-react";
+import { Product, PRODUCTS } from "@/data/mockData";
 import { useStore } from "@/context/StoreContext";
+import ProductMediaModal from "@/components/ProductMediaModal";
 
 const HOME_ROW_PRODUCT_IDS = [
   "bitdefender-total-security",
@@ -16,6 +17,7 @@ const HOME_ROW_PRODUCT_IDS = [
 /** Single-row featured shopping strip rendered on the home page. */
 export default function HomeShopSection() {
   const { addToCart, wishlist, toggleWishlist } = useStore();
+  const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
 
   const rowProducts = useMemo(() => {
     const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
@@ -32,7 +34,7 @@ export default function HomeShopSection() {
             Shop Products
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            Bitdefender security, Lenovo charger adapter, TP-Link Wi-Fi adapter &amp; Seagate 1TB storage
+            Bitdefender security, OEM Lenovo 65W charger, TP-Link Wi-Fi adapter &amp; Seagate 1TB storage
           </p>
         </div>
 
@@ -71,13 +73,23 @@ export default function HomeShopSection() {
                 </button>
               </div>
 
-              <div className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-50 mb-3">
+              <button
+                type="button"
+                onClick={() => setPreviewProduct(product)}
+                className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-50 mb-3 relative block cursor-pointer text-left"
+              >
                 <img
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
+                {product.video && (
+                  <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/75 text-white text-[10px] font-bold shadow-xs">
+                    <PlayCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Video &amp; Photos</span>
+                  </span>
+                )}
+              </button>
 
               <h3 className="font-bold text-sm text-[#0f1e3a] leading-snug line-clamp-2 min-h-[2.5rem] mb-1">
                 {product.name}
@@ -120,6 +132,12 @@ export default function HomeShopSection() {
           );
         })}
       </div>
+
+      <ProductMediaModal
+        product={previewProduct}
+        onClose={() => setPreviewProduct(null)}
+        onAddToCart={addToCart}
+      />
     </section>
   );
 }
