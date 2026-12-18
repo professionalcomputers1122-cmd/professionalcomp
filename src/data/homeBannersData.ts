@@ -20,6 +20,9 @@ export interface DualOfferBanner {
   title: string;
   subtitle: string;
   highlightText: string;
+  priceLabel: string;
+  priceValue: string;
+  statusBadge: string;
   ctaLabel: string;
   href: string;
   image: string;
@@ -30,27 +33,17 @@ export interface SquareServiceBanner {
   badge: string;
   title: string;
   subtitle: string;
-  ctaLabel: string;
-  href: string;
-  image: string;
-}
-
-export interface FeaturedServiceCard {
-  id: string;
-  tag: string;
-  title: string;
-  subtitle: string;
   priceLabel: string;
   priceValue: string;
   statusBadge: string;
-  image: string;
-  href: string;
   ctaLabel: string;
+  href: string;
+  image: string;
 }
 
 export const TICKER_ITEMS = [
   "DOORSTEP LAPTOP & DESKTOP SERVICE — 30 TO 40 MINS ETA",
-  "100% GENUINE OEM SPARES — LAPTOP SCREENS, BATTERIES, KEYBOARDS & ADAPTERS",
+  "100% OEM SPARES — LAPTOP SCREENS, BATTERIES, KEYBOARDS & ADAPTERS",
   "DATA RECOVERY & BACKUP PROTECTION FOR HDD, SSD, RAID & NAS",
   "ANNUAL MAINTENANCE CONTRACTS (AMC) STARTING ₹2,999 / YEAR",
   "FLEXIBLE BUSINESS RENTALS STARTING ₹799 / MONTH",
@@ -136,17 +129,17 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "genuine-spares-banner",
-    tag: "GENUINE OEM SPARES",
+    tag: "OEM SPARES",
     eyebrow: "Batteries • Displays • Keyboards • NVMe & Adapters",
-    title: "100% Genuine Laptop",
+    title: "100% OEM Laptop",
     highlight: "& Desktop Spare Parts.",
     subtitle:
       "Original OEM laptop batteries, FHD IPS screens, backlit keyboards, NVMe SSDs, DDR5 RAM & adapters — supplied with manufacturer warranty & doorstep fitting.",
     highlights: [
-      "Original Dell, HP, Lenovo & ASUS replacement spares",
+      "Original Dell, HP, Lenovo & ASUS OEM replacement spares",
       "Certified engineer fitting & testing warranty included",
     ],
-    ctaLabel: "Browse Genuine Spares",
+    ctaLabel: "Browse OEM Spares",
     ctaHref: "/shop?category=Components",
     secondaryLabel: "Book Spare Replacement",
     secondaryHref: "/book-doorstep?service=Spare%20Parts%20Replacement",
@@ -154,23 +147,23 @@ export const HERO_SLIDES: HeroSlide[] = [
     offerNote: "100% Original Spares • Warranty Backed",
   },
   {
-    id: "gaming-upgrade-software",
+    id: "laptop-desktop-upgrades",
     tag: "SYSTEM UPGRADES & SOFTWARE",
-    eyebrow: "Gaming Upgrades • Antivirus • Genuine OS",
-    title: "Gaming System Upgrades",
+    eyebrow: "Laptop & Desktop Upgrades • Antivirus • Genuine OS",
+    title: "Laptop & Desktop Upgrades",
     highlight: "& Genuine Software Shop.",
     subtitle:
-      "Boost performance with custom RTX GPU, DDR5 RAM & NVMe SSD upgrades — plus genuine Bitdefender Antivirus, MS Office & Windows 10 licenses.",
+      "Boost speed and reliability with NVMe SSD, DDR4/DDR5 RAM & GPU upgrades — plus Bitdefender Antivirus, MS Office & Windows 10 licenses.",
     highlights: [
-      "Bitdefender Antivirus, MS Office & Windows 10 Pro",
-      "Custom gaming PC builds, cooling & SSD upgrades",
+      "Bitdefender Total Security, MS Office & Windows 10 Pro",
+      "High-speed SSD, RAM & thermal performance upgrades",
     ],
     ctaLabel: "Shop Software & Upgrades",
     ctaHref: "/shop?category=Software",
-    secondaryLabel: "Gaming Upgrades",
+    secondaryLabel: "Laptop & Desktop Upgrades",
     secondaryHref: "/shop?category=Components",
     image: "/images/banner-custom-pc.jpg",
-    offerNote: "100% Genuine Digital & Hardware Warranty",
+    offerNote: "100% Original Digital & Hardware Warranty",
   },
 ];
 
@@ -179,8 +172,11 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
     id: "doorstep-repair-banner",
     badge: "01 • DOORSTEP SERVICE",
     title: "Doorstep Repair",
-    subtitle: "30–40 mins ETA • Laptop & PC care",
+    subtitle: "30–40 mins ETA • Screen, battery, SSD & OS care",
     highlightText: "30–40 Mins ETA • Live Ticket Tracking",
+    priceLabel: "Response",
+    priceValue: "30–40 Mins ETA",
+    statusBadge: "AVAILABLE",
     ctaLabel: "Book Visit",
     href: "/book-doorstep",
     image: "/images/tech-laptop-repair.jpg",
@@ -189,19 +185,25 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
     id: "amc-care-banner",
     badge: "02 • ANNUAL MAINTENANCE",
     title: "AMC & Office Care",
-    subtitle: "Preventive care • From ₹2,999 / Year",
+    subtitle: "Preventive checkups, remote + onsite & 4-hr SLA",
     highlightText: "Plans Starting ₹2,999 / Year",
+    priceLabel: "Starts At",
+    priceValue: "₹2,999 / Year",
+    statusBadge: "PRIORITY SLA",
     ctaLabel: "View AMC Plans",
     href: "/amc",
     image: "/images/tech-desktop-repair.jpg",
   },
   {
-    id: "data-recovery-banner",
-    badge: "03 • GENUINE SPARES",
-    title: "Genuine Spares",
-    subtitle: "OEM batteries, screens & adapters",
-    highlightText: "100% Original Warranty-Backed Spares",
-    ctaLabel: "Browse Spares",
+    id: "oem-spares-banner",
+    badge: "03 • OEM SPARES",
+    title: "OEM Spares",
+    subtitle: "Original batteries, FHD screens, keyboards & adapters",
+    highlightText: "100% OEM Warranty-Backed Spares",
+    priceLabel: "Quality",
+    priceValue: "100% OEM Parts",
+    statusBadge: "WARRANTY",
+    ctaLabel: "Browse OEM Spares",
     href: "/shop?category=Components",
     image: "/images/genuine-spares-card.jpg",
   },
@@ -209,8 +211,11 @@ export const DUAL_SERVICE_BANNERS: DualOfferBanner[] = [
     id: "rental-solutions-banner",
     badge: "04 • CORPORATE RENTALS",
     title: "Laptop & PC Rental",
-    subtitle: "Business systems from ₹799 / Month",
+    subtitle: "Core i5 / i7 business systems with care included",
     highlightText: "Starting ₹799 / Month • Maintenance Included",
+    priceLabel: "Starts At",
+    priceValue: "₹799 / Month",
+    statusBadge: "BUSINESS READY",
     ctaLabel: "Explore Rentals",
     href: "/rental",
     image: "/images/hero-devices.jpg",
@@ -222,7 +227,10 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     id: "sq-svc-1",
     badge: "05 • DATA & BACKUP",
     title: "Recovery & Backup",
-    subtitle: "HDD, SSD, RAID recovery & backup",
+    subtitle: "HDD, SSD, RAID recovery & automated backup",
+    priceLabel: "Support",
+    priceValue: "100% Confidential",
+    statusBadge: "EXPERT LAB",
     ctaLabel: "Learn More",
     href: "/book-doorstep?service=Data%20Recovery",
     image: "/images/service-recovery.jpg",
@@ -231,7 +239,10 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     id: "sq-svc-2",
     badge: "06 • CLOUD SUITE",
     title: "Microsoft 365",
-    subtitle: "Business Email, Teams & Security",
+    subtitle: "Business Email, Teams, OneDrive & Security setup",
+    priceLabel: "Deployment",
+    priceValue: "Managed Setup",
+    statusBadge: "CLOUD READY",
     ctaLabel: "Get Setup",
     href: "/book-doorstep?service=Microsoft%20365%20Setup",
     image: "/images/service-m365.jpg",
@@ -239,8 +250,11 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
   {
     id: "sq-svc-3",
     badge: "07 • SYSTEM UPGRADES",
-    title: "Gaming & PC Upgrades",
-    subtitle: "GPU, DDR5 RAM & NVMe SSD boost",
+    title: "Laptop & Desktop Upgrades",
+    subtitle: "NVMe SSD, DDR4/DDR5 RAM & thermal tuning",
+    priceLabel: "Boost",
+    priceValue: "SSD • RAM • GPU",
+    statusBadge: "UPGRADE PRO",
     ctaLabel: "Explore Upgrades",
     href: "/shop?category=Components",
     image: "/images/banner-custom-pc.jpg",
@@ -249,71 +263,12 @@ export const SQUARE_SERVICE_BANNERS: SquareServiceBanner[] = [
     id: "sq-svc-4",
     badge: "08 • MANAGED IT",
     title: "Managed IT Care",
-    subtitle: "Proactive endpoint & network care",
+    subtitle: "Proactive endpoint, network & server monitoring",
+    priceLabel: "Coverage",
+    priceValue: "Same-Day SLA",
+    statusBadge: "CERTIFIED",
     ctaLabel: "View Services",
     href: "/services",
     image: "/images/service-managed-it.jpg",
-  },
-];
-
-export const SERVICE_CATEGORY_TILES = [
-  { label: "Doorstep Repair", href: "/book-doorstep", iconKey: "truck" as const },
-  { label: "Genuine Spares", href: "/shop?category=Components", iconKey: "package" as const },
-  { label: "Recovery & Backup", href: "/book-doorstep?service=Data%20Recovery", iconKey: "storage" as const },
-  { label: "AMC Plans", href: "/amc", iconKey: "shield" as const },
-  { label: "Device Rental", href: "/rental", iconKey: "laptop" as const },
-  { label: "Microsoft 365", href: "/book-doorstep?service=Microsoft%20365%20Setup", iconKey: "grid" as const },
-  { label: "Managed IT", href: "/services", iconKey: "wrench" as const },
-  { label: "System Upgrades", href: "/shop?category=Components", iconKey: "cpu" as const },
-];
-
-export const FEATURED_SERVICES: FeaturedServiceCard[] = [
-  {
-    id: "feat-doorstep",
-    tag: "DOORSTEP",
-    title: "Doorstep Laptop & Desktop Service",
-    subtitle: "30–40 mins ETA • Screen, battery, SSD & OS care",
-    priceLabel: "Response",
-    priceValue: "30–40 Mins ETA",
-    statusBadge: "AVAILABLE",
-    image: "/images/tech-laptop-repair.jpg",
-    href: "/book-doorstep",
-    ctaLabel: "Book Door Step",
-  },
-  {
-    id: "feat-amc",
-    tag: "AMC CARE",
-    title: "Annual Maintenance (AMC) Plans",
-    subtitle: "Preventive care, remote + onsite & 4-hr SLA",
-    priceLabel: "Starts At",
-    priceValue: "₹2,999 / Year",
-    statusBadge: "PRIORITY SLA",
-    image: "/images/tech-desktop-repair.jpg",
-    href: "/amc",
-    ctaLabel: "View AMC Plans",
-  },
-  {
-    id: "feat-rental",
-    tag: "RENTAL",
-    title: "Business Laptop & Desktop Rental",
-    subtitle: "Core i5 / i7 systems with maintenance included",
-    priceLabel: "Starts At",
-    priceValue: "₹799 / Month",
-    statusBadge: "BUSINESS READY",
-    image: "/images/hero-devices.jpg",
-    href: "/rental",
-    ctaLabel: "View Rental Plans",
-  },
-  {
-    id: "feat-recovery",
-    tag: "SECURITY",
-    title: "Data Recovery & Managed IT Care",
-    subtitle: "HDD, SSD, RAID recovery & Microsoft 365 setup",
-    priceLabel: "Support",
-    priceValue: "100% Confidential",
-    statusBadge: "EXPERT LAB",
-    image: "/images/service-recovery.jpg",
-    href: "/services",
-    ctaLabel: "Explore Services",
   },
 ];

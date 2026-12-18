@@ -181,10 +181,10 @@ export default function BrandLogoMarquee() {
       <div className="rounded-2xl border border-slate-200 bg-white shadow-xs py-4 px-4 sm:px-6 overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3.5">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-            Authorized Service, Upgrades &amp; Genuine Spares For Leading IT Brands
+            Authorized Service, Laptop &amp; Desktop Upgrades &amp; OEM Spares For Leading IT Brands
           </p>
           <span className="text-[11px] font-semibold text-[#0b63e5]">
-            100% Genuine OEM Components &amp; Licenses
+            100% OEM Components &amp; Licenses
           </span>
         </div>
 

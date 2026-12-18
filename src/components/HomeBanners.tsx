@@ -13,7 +13,6 @@ import {
   HERO_SLIDES,
   DUAL_SERVICE_BANNERS,
   SQUARE_SERVICE_BANNERS,
-  FEATURED_SERVICES,
 } from "@/data/homeBannersData";
 import BrandLogoMarquee from "@/components/BrandLogoMarquee";
 
@@ -200,7 +199,7 @@ export default function HomeBanners() {
       {/* Brand Partner & Service Logo Slider */}
       <BrandLogoMarquee />
 
-      {/* 3. Unified 01–08 Corporate Service Cards (4 columns x 2 rows, identical sizing) */}
+      {/* 3. Unified 01–08 Corporate Service Cards Styled Like Featured Service */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
         <div className="flex items-end justify-between gap-4 mb-5">
           <div>
@@ -208,59 +207,7 @@ export default function HomeBanners() {
               EXPLORE SERVICE
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Doorstep repair, AMC, genuine spares, rentals &amp; managed IT
-            </p>
-          </div>
-          <Link
-            href="/services"
-            className="text-xs sm:text-sm font-bold text-[#0b63e5] hover:underline uppercase tracking-wide whitespace-nowrap"
-          >
-            View All &rsaquo;
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[...DUAL_SERVICE_BANNERS, ...SQUARE_SERVICE_BANNERS].map((card) => (
-            <Link
-              key={card.id}
-              href={card.href}
-              className="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-md hover:border-[#0b63e5] transition p-4 sm:p-5 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-1.5">
-                <span className="inline-block px-2 py-0.5 rounded bg-slate-100 text-[#0b63e5] text-[10px] font-bold uppercase tracking-wider">
-                  {card.badge}
-                </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0f1e3a] leading-tight">
-                  {card.title}
-                </h3>
-                <p className="text-[11px] sm:text-xs text-slate-600 leading-snug">
-                  {card.subtitle}
-                </p>
-              </div>
-              <div className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0b63e5] group-hover:gap-2 transition-all">
-                <span>{card.ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 7. Featured Services Cards */}
-      <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
-        <div className="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a] uppercase tracking-tight">
-              Featured IT Services
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Dedicated doorstep, AMC, rental &amp; recovery solutions
+              Doorstep repair, AMC, OEM spares, rentals, upgrades &amp; managed IT
             </p>
           </div>
           <Link
@@ -272,50 +219,50 @@ export default function HomeBanners() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {FEATURED_SERVICES.map((svc) => (
+          {[...DUAL_SERVICE_BANNERS, ...SQUARE_SERVICE_BANNERS].map((card) => (
             <div
-              key={svc.id}
-              className="group bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col relative"
+              key={card.id}
+              className="group bg-white rounded-xl border border-slate-200 p-4 hover:shadow-md hover:border-[#0b63e5] transition flex flex-col relative"
             >
               <span className="inline-block self-start px-2.5 py-0.5 rounded bg-slate-100 text-[#0b63e5] text-[10px] font-bold uppercase tracking-wider mb-3">
-                {svc.tag}
+                {card.badge}
               </span>
 
-              <div className="h-40 rounded-lg bg-slate-50 overflow-hidden mb-3 border border-slate-100">
+              <div className="aspect-[16/9] w-full rounded-lg bg-slate-50 overflow-hidden mb-3 border border-slate-100">
                 <img
-                  src={svc.image}
-                  alt={svc.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
               <h3 className="font-bold text-sm text-[#0f1e3a] line-clamp-2 mb-1">
-                {svc.title}
+                {card.title}
               </h3>
               <p className="text-xs text-slate-600 mb-3 flex-1">
-                {svc.subtitle}
+                {card.subtitle}
               </p>
 
               <div className="mt-auto flex items-end justify-between gap-2 pt-2.5 border-t border-slate-100 mb-3">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    {svc.priceLabel}
+                    {card.priceLabel}
                   </div>
                   <div className="text-sm font-extrabold text-[#0f1e3a]">
-                    {svc.priceValue}
+                    {card.priceValue}
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">
                   <CheckCircle2 className="w-3 h-3 text-[#0b63e5]" />
-                  {svc.statusBadge}
+                  {card.statusBadge}
                 </span>
               </div>
 
               <Link
-                href={svc.href}
+                href={card.href}
                 className="w-full py-2 rounded-lg bg-[#09152b] hover:bg-[#0b63e5] text-white text-xs font-bold flex items-center justify-center gap-2 transition"
               >
-                <span>{svc.ctaLabel}</span>
+                <span>{card.ctaLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

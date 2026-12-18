@@ -1,105 +1,52 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Heart, ShoppingCart, Star, ShieldCheck } from "lucide-react";
+import { ArrowRight, Heart, ShoppingCart, Star } from "lucide-react";
 import { PRODUCTS } from "@/data/mockData";
 import { useStore } from "@/context/StoreContext";
 
-const HOME_SHOP_TABS = [
-  { id: "featured", label: "All Featured" },
-  { id: "spares", label: "Genuine Spares" },
-  { id: "software", label: "Antivirus & OS" },
-  { id: "systems", label: "Laptops & Systems" },
-] as const;
+const HOME_ROW_PRODUCT_IDS = [
+  "bitdefender-total-security",
+  "lenovo-oem-charger-adapter",
+  "tplink-wifi-adapter",
+  "seagate-1tb-external-hdd",
+];
 
-type ShopTabId = (typeof HOME_SHOP_TABS)[number]["id"];
-
-const TAB_PRODUCT_IDS: Record<ShopTabId, string[]> = {
-  featured: [
-    "oem-laptop-battery-pack",
-    "oem-usbc-power-adapter",
-    "oem-fhd-laptop-display",
-    "crucial-p3-1tb-nvme",
-    "gaming-system-upgrade-kit",
-    "bitdefender-total-security",
-    "ms-office-home-business",
-    "windows-10-pro-license",
-  ],
-  spares: [
-    "oem-laptop-battery-pack",
-    "oem-fhd-laptop-display",
-    "oem-usbc-power-adapter",
-    "crucial-p3-1tb-nvme",
-  ],
-  software: [
-    "bitdefender-total-security",
-    "ms-office-home-business",
-    "windows-10-pro-license",
-    "gaming-system-upgrade-kit",
-  ],
-  systems: [
-    "lenovo-ideapad-slim-3",
-    "hp-victus-gaming-15",
-    "dell-optiplex-bundle",
-    "lg-24-ips-monitor",
-  ],
-};
-
-/** Interactive Shop & Genuine Spares showcase rendered on the home page. */
+/** Single-row featured shopping strip rendered on the home page. */
 export default function HomeShopSection() {
-  const [activeTab, setActiveTab] = useState<ShopTabId>("featured");
   const { addToCart, wishlist, toggleWishlist } = useStore();
 
-  const visibleProducts = useMemo(() => {
-    const ids = TAB_PRODUCT_IDS[activeTab];
+  const rowProducts = useMemo(() => {
     const byId = new Map(PRODUCTS.map((p) => [p.id, p]));
-    return ids.map((id) => byId.get(id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
-  }, [activeTab]);
+    return HOME_ROW_PRODUCT_IDS.map((id) => byId.get(id)).filter(
+      (p): p is NonNullable<typeof p> => Boolean(p)
+    );
+  }, []);
 
   return (
     <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pb-10">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#eef4ff] text-[#0b63e5] text-[11px] font-bold uppercase tracking-wider mb-2">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            100% Genuine Products &amp; OEM Spares
-          </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1e3a] uppercase tracking-tight">
-            Shop Spares, Upgrades &amp; IT Products
+            Shop Products
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-            Original laptop batteries, FHD screens, NVMe SSDs, Bitdefender, MS Office &amp; workstations
+          <p className="text-xs sm:text-sm text-slate-600 font-medium">
+            Bitdefender security, Lenovo charger adapter, TP-Link Wi-Fi adapter &amp; Seagate 1TB storage
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {HOME_SHOP_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-[#09152b] text-white shadow-xs"
-                  : "bg-white text-slate-700 border border-slate-200 hover:border-[#0b63e5] hover:text-[#0b63e5]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-bold text-[#0b63e5] hover:underline whitespace-nowrap"
-          >
-            <span>View Full Shop</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+        <Link
+          href="/shop"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b63e5] hover:underline uppercase tracking-wide whitespace-nowrap"
+        >
+          <span>View Full Shop</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {visibleProducts.map((product) => {
+        {rowProducts.map((product) => {
           const isWished = wishlist.includes(product.id);
           return (
             <div

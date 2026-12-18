@@ -166,13 +166,13 @@ function ShopContent() {
 
           {/* Main Shop Column */}
           <div className="lg:col-span-9 space-y-6">
-            {/* Corporate Gaming Upgrade & Genuine Software Hero Banner (Neutral Charcoal + Seamless Full-Bleed Image) */}
+            {/* Corporate Laptop & Desktop Upgrades & Software Hero Banner (Neutral Charcoal + Seamless Full-Bleed Image) */}
             <div className="rounded-2xl border border-neutral-800 bg-[#111215] shadow-xl relative overflow-hidden text-white min-h-[280px] sm:min-h-[300px] flex items-center">
               {/* Full-Bleed Right-Side Background Image (Zero Box Border) */}
               <div className="hidden md:block absolute inset-y-0 right-0 w-[58%] pointer-events-none">
                 <img
                   src="/images/banner-custom-pc.jpg"
-                  alt="Custom Gaming System Upgrade and Genuine Software Shop"
+                  alt="Laptop & Desktop Upgrades and Software Shop"
                   className="w-full h-full object-cover object-center"
                 />
                 <div
@@ -188,7 +188,7 @@ function ShopContent() {
               <div className="md:hidden absolute inset-0 pointer-events-none">
                 <img
                   src="/images/banner-custom-pc.jpg"
-                  alt="Custom Gaming System Upgrade and Genuine Software Shop"
+                  alt="Laptop & Desktop Upgrades and Software Shop"
                   className="w-full h-full object-cover opacity-30"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#111215] via-[#111215]/85 to-[#111215]/50" />
@@ -198,16 +198,16 @@ function ShopContent() {
                 <div className="max-w-lg space-y-3.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white text-[#111215] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
                     <CpuIcon className="w-3.5 h-3.5" />
-                    <span>Gaming System Upgrades &bull; Genuine Software</span>
+                    <span>Laptop &amp; Desktop Upgrades &bull; Security Software</span>
                   </span>
                   <h1 className="text-2xl sm:text-3xl xl:text-[34px] font-extrabold leading-[1.12] tracking-tight">
-                    Gaming System Upgrades{" "}
+                    Laptop &amp; Desktop Upgrades{" "}
                     <span className="text-neutral-300 block">
-                      &amp; Genuine Software.
+                      &amp; Security Software.
                     </span>
                   </h1>
                   <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    Upgrade your PC with RTX GPUs, DDR5 RAM &amp; NVMe SSDs — plus genuine{" "}
+                    Upgrade speed with NVMe SSDs, DDR5 RAM &amp; GPUs — plus{" "}
                     <strong className="text-white">Bitdefender Antivirus</strong>,{" "}
                     <strong className="text-white">MS Office</strong> &amp;{" "}
                     <strong className="text-white">Windows 10</strong> licenses.
@@ -216,7 +216,7 @@ function ShopContent() {
                   {/* Interactive Quick Filter Badges */}
                   <div className="flex flex-wrap gap-2 pt-0.5">
                     {[
-                      { label: "Gaming Upgrades", cat: "Components" },
+                      { label: "Laptop & Desktop Upgrades", cat: "Components" },
                       { label: "Bitdefender Antivirus", cat: "Software" },
                       { label: "MS Office", cat: "Software" },
                       { label: "Windows 10 Pro", cat: "Software" },
@@ -262,7 +262,7 @@ function ShopContent() {
                       }}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
                     >
-                      <span>Gaming Upgrades</span>
+                      <span>Laptop &amp; Desktop Upgrades</span>
                     </button>
                   </div>
                 </div>
