@@ -51,7 +51,7 @@ export default function HomeBanners() {
   return (
     <div className="bg-[#f8fafc]">
       {/* 1. Top Corporate Announcement Ticker */}
-      <div className="bg-[#09152b] text-slate-200 border-b border-slate-800 overflow-hidden">
+      <div className="bg-[#111215] text-neutral-200 border-b border-neutral-800 overflow-hidden">
         <div className="py-2 flex items-center">
           <div className="animate-marquee text-[11px] font-semibold tracking-wider uppercase">
             {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
@@ -59,7 +59,7 @@ export default function HomeBanners() {
                 key={`${item}-${i}`}
                 className="inline-flex items-center gap-3 mx-6 whitespace-nowrap"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
                 <span>{item}</span>
               </span>
             ))}
@@ -67,56 +67,79 @@ export default function HomeBanners() {
         </div>
       </div>
 
-      {/* 2. Full-Width Corporate Service Hero Carousel */}
+      {/* 2. Full-Width Corporate Service Hero Carousel (Neutral Charcoal + Seamless Full-Bleed Image) */}
       <section className="max-w-[1380px] mx-auto px-4 sm:px-6 pt-5 pb-6">
         <div
-          className="relative rounded-2xl overflow-hidden border border-slate-800/80 corporate-dark-grid shadow-xl"
+          className="relative rounded-2xl overflow-hidden border border-neutral-800 bg-[#111215] shadow-xl"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Subtle top corporate blue accent rule */}
-          <div className="h-1 w-full bg-[#0b63e5]" />
-
-          <div className="relative w-full min-h-[380px] sm:min-h-[420px] lg:min-h-[430px]">
+          <div className="relative w-full min-h-[380px] sm:min-h-[420px] lg:min-h-[440px]">
             {HERO_SLIDES.map((slide, idx) => (
               <div
                 key={slide.id}
                 aria-hidden={idx !== activeSlide}
-                className={`absolute inset-0 transition-opacity duration-300 flex items-center ${
+                className={`absolute inset-0 bg-[#111215] transition-opacity duration-300 flex items-center ${
                   idx === activeSlide
                     ? "opacity-100 z-10"
                     : "opacity-0 z-0 pointer-events-none"
                 }`}
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center w-full h-full px-6 sm:px-10 lg:px-12 pt-7 pb-16">
-                  <div className="lg:col-span-7 space-y-3.5 text-white z-10">
+                {/* Full-Bleed Right-Aligned Edge-to-Edge Image (Zero Box Model) */}
+                <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%] pointer-events-none">
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #111215 0%, rgba(17,18,21,0.92) 22%, rgba(17,18,21,0.45) 55%, rgba(17,18,21,0.08) 100%)",
+                    }}
+                  />
+                </div>
+
+                {/* Mobile/Tablet Subtle Full-Bleed Background */}
+                <div className="lg:hidden absolute inset-0 pointer-events-none">
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="w-full h-full object-cover object-center opacity-30"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#111215] via-[#111215]/85 to-[#111215]/50" />
+                </div>
+
+                <div className="relative z-10 w-full px-6 sm:px-10 lg:px-12 pt-7 pb-16">
+                  <div className="max-w-xl lg:max-w-[54%] space-y-3.5 text-white">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-block px-3 py-1 rounded bg-[#0b63e5] text-white text-[11px] font-bold uppercase tracking-wider">
+                      <span className="inline-block px-3 py-1 rounded bg-white text-[#111215] text-[11px] font-extrabold uppercase tracking-wider">
                         {slide.tag}
                       </span>
-                      <span className="text-xs font-medium text-slate-300 uppercase tracking-wider">
+                      <span className="text-xs font-medium text-neutral-300 uppercase tracking-wider">
                         {slide.eyebrow}
                       </span>
                     </div>
 
                     <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.12] tracking-tight text-white">
                       {slide.title}{" "}
-                      <span className="text-blue-400 block sm:inline">
+                      <span className="text-neutral-300 block sm:inline">
                         {slide.highlight}
                       </span>
                     </h2>
 
-                    <p className="text-xs sm:text-sm lg:text-[15px] text-slate-300 max-w-2xl leading-relaxed">
+                    <p className="text-xs sm:text-sm lg:text-[15px] text-neutral-300 max-w-xl leading-relaxed">
                       {slide.subtitle}
                     </p>
 
-                    <ul className="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-w-2xl">
+                    <ul className="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-w-xl">
                       {slide.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-2 text-xs text-slate-200 font-medium"
+                          className="flex items-center gap-2 text-xs text-neutral-200 font-medium"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -125,30 +148,20 @@ export default function HomeBanners() {
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Link
                         href={slide.ctaHref}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b63e5] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold tracking-wide shadow-sm transition whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-neutral-200 text-[#111215] text-xs sm:text-sm font-extrabold tracking-wide shadow-sm transition whitespace-nowrap"
                       >
                         <span>{slide.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                       <Link
                         href={slide.secondaryHref}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-semibold tracking-wide transition whitespace-nowrap"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-semibold tracking-wide transition whitespace-nowrap"
                       >
                         <span>{slide.secondaryLabel}</span>
                       </Link>
-                      <span className="hidden xl:inline-block text-xs text-slate-400 font-medium pl-2">
+                      <span className="hidden xl:inline-block text-xs text-neutral-400 font-medium pl-1">
                         {slide.offerNote}
                       </span>
-                    </div>
-                  </div>
-
-                  <div className="hidden lg:block lg:col-span-5">
-                    <div className="w-full h-[300px] xl:h-[325px] rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        className="w-full h-full object-cover"
-                      />
                     </div>
                   </div>
                 </div>
@@ -157,8 +170,8 @@ export default function HomeBanners() {
           </div>
 
           {/* Bottom Controls Bar */}
-          <div className="absolute bottom-4 inset-x-6 z-20 flex items-center justify-between pointer-events-none">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/70 border border-white/10 pointer-events-auto">
+          <div className="absolute bottom-4 inset-x-6 sm:inset-x-10 lg:inset-x-12 z-20 flex items-center justify-between pointer-events-none">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-white/15 pointer-events-auto">
               {HERO_SLIDES.map((s, idx) => (
                 <button
                   key={s.id}
@@ -167,8 +180,8 @@ export default function HomeBanners() {
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
                     idx === activeSlide
-                      ? "w-7 bg-[#3b82f6]"
-                      : "w-2 bg-slate-500 hover:bg-slate-300"
+                      ? "w-7 bg-white"
+                      : "w-2 bg-neutral-500 hover:bg-neutral-300"
                   }`}
                 />
               ))}
@@ -184,7 +197,7 @@ export default function HomeBanners() {
                   )
                 }
                 aria-label="Previous slide"
-                className="w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-white flex items-center justify-center transition cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-black/70 hover:bg-black border border-white/20 text-white flex items-center justify-center transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -194,7 +207,7 @@ export default function HomeBanners() {
                   setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
                 }
                 aria-label="Next slide"
-                className="w-8 h-8 rounded-lg bg-[#0b63e5] hover:bg-[#1d4ed8] text-white flex items-center justify-center transition cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-neutral-200 text-[#111215] flex items-center justify-center transition cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

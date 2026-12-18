@@ -166,22 +166,47 @@ function ShopContent() {
 
           {/* Main Shop Column */}
           <div className="lg:col-span-9 space-y-6">
-            {/* Corporate Gaming Upgrade & Genuine Software Hero Banner */}
-            <div className="corporate-dark-grid rounded-2xl border border-slate-800 p-6 sm:p-7 shadow-xl relative overflow-hidden text-white">
-              <div className="absolute top-0 inset-x-0 h-1 bg-[#0b63e5]" />
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 space-y-3.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#0b63e5] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white">
+            {/* Corporate Gaming Upgrade & Genuine Software Hero Banner (Neutral Charcoal + Seamless Full-Bleed Image) */}
+            <div className="rounded-2xl border border-neutral-800 bg-[#111215] shadow-xl relative overflow-hidden text-white min-h-[280px] sm:min-h-[300px] flex items-center">
+              {/* Full-Bleed Right-Side Background Image (Zero Box Border) */}
+              <div className="hidden md:block absolute inset-y-0 right-0 w-[58%] pointer-events-none">
+                <img
+                  src="/images/banner-custom-pc.jpg"
+                  alt="Custom Gaming System Upgrade and Genuine Software Shop"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, #111215 0%, rgba(17,18,21,0.92) 25%, rgba(17,18,21,0.4) 60%, rgba(17,18,21,0.08) 100%)",
+                  }}
+                />
+              </div>
+
+              {/* Mobile Subtle Background */}
+              <div className="md:hidden absolute inset-0 pointer-events-none">
+                <img
+                  src="/images/banner-custom-pc.jpg"
+                  alt="Custom Gaming System Upgrade and Genuine Software Shop"
+                  className="w-full h-full object-cover opacity-30"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#111215] via-[#111215]/85 to-[#111215]/50" />
+              </div>
+
+              <div className="relative z-10 w-full p-6 sm:p-8">
+                <div className="max-w-lg space-y-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white text-[#111215] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
                     <CpuIcon className="w-3.5 h-3.5" />
                     <span>Gaming System Upgrades &bull; Genuine Software</span>
                   </span>
                   <h1 className="text-2xl sm:text-3xl xl:text-[34px] font-extrabold leading-[1.12] tracking-tight">
                     Gaming System Upgrades{" "}
-                    <span className="text-blue-400 block">
+                    <span className="text-neutral-300 block">
                       &amp; Genuine Software.
                     </span>
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                     Upgrade your PC with RTX GPUs, DDR5 RAM &amp; NVMe SSDs — plus genuine{" "}
                     <strong className="text-white">Bitdefender Antivirus</strong>,{" "}
                     <strong className="text-white">MS Office</strong> &amp;{" "}
@@ -205,9 +230,9 @@ function ShopContent() {
                             .getElementById("products-catalog")
                             ?.scrollIntoView({ behavior: "smooth" });
                         }}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-[#0b63e5] border border-white/15 text-[11px] font-semibold text-slate-100 transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white hover:text-[#111215] border border-white/15 text-[11px] font-semibold text-neutral-100 transition cursor-pointer"
                       >
-                        <Lock className="w-3 h-3 text-blue-300" />
+                        <Lock className="w-3 h-3 opacity-80" />
                         <span>{pill.label}</span>
                       </button>
                     ))}
@@ -222,7 +247,7 @@ function ShopContent() {
                           .getElementById("products-catalog")
                           ?.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0b63e5] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-neutral-200 text-[#111215] text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
                     >
                       <span>Shop Software &amp; Antivirus</span>
                       <ArrowRight className="w-4 h-4" />
@@ -241,18 +266,11 @@ function ShopContent() {
                     </button>
                   </div>
                 </div>
+              </div>
 
-                <div className="md:col-span-6 relative">
-                  <img
-                    src="/images/banner-custom-pc.jpg"
-                    alt="Custom Gaming System Upgrade and Genuine Software Shop"
-                    className="w-full h-52 sm:h-60 object-cover rounded-xl border border-white/15 shadow-2xl"
-                  />
-                  <div className="absolute -bottom-2 -right-2 bg-[#09152b] text-white px-3.5 py-2 rounded-xl shadow-lg border border-blue-400/40 flex items-center gap-2 text-xs font-bold">
-                    <Award className="w-4 h-4 text-blue-400 shrink-0" />
-                    <span>100% Genuine Licenses</span>
-                  </div>
-                </div>
+              <div className="hidden sm:flex absolute bottom-4 right-4 z-10 bg-black/70 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-lg border border-white/15 items-center gap-2 text-xs font-bold">
+                <Award className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>100% Genuine Licenses</span>
               </div>
             </div>
 
